@@ -1,3 +1,5 @@
+**準備中**
+
 # VR Trial mod for Honey Come
 ## 概要
 HoneyCome の VR 化 mod 実験プロジェクトです。
