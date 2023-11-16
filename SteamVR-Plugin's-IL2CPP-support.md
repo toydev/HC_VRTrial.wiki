@@ -1,0 +1,10 @@
+- Fixed build error: Disabled Unity attribute classes.
+
+```
+SerializeField
+Tooltip
+RuntimeInitializeOnLoadMethod
+HideInInspector
+FormerlySerializedAs
+RequireComponent
+```
