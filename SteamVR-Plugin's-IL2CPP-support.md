@@ -7,4 +7,5 @@ RuntimeInitializeOnLoadMethod
 HideInInspector
 FormerlySerializedAs
 RequireComponent
+AOT.MonoPInvokeCallback
 ```
