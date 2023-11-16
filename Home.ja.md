@@ -2,7 +2,7 @@
 
 # VR Trial mod for Honey Come
 ## 概要
-HoneyCome の VR mod 実験プロジェクトです。
+Honey Come の VR mod 実験プロジェクトです。
 
 一応動きます。しかし、不完全です。たくさんの課題があります。そのことを認識の上、各自の責任に置いて本リポジトリおよびその成果物を使ってください。
 
