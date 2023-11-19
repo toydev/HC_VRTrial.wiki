@@ -1,4 +1,4 @@
-# HC_VRTrial 開発者向けホーム
+# VR Trial mod for Honey Come 開発者向けホーム
 ## 目的
 本プロジェクトは以下を目的としています。
 
