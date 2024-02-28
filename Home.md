@@ -1,63 +1,63 @@
 [日本語](HOME.ja)
 
-# VR Trial plugin for Honey Come developer home
-## Purposes
-This project aims to
+# VR Trial plugin for HoneyCome Developer Home
+## Objectives
+The aim of this project is to:
 
-- Share basic knowledge of VR
-  - It will be a success if even one person can feel the possibility of VR creation.
-  - It would be even better if even just one person could feel that they can create VR plugin programs themselves.
-- Providing a trial and error testing ground for sharing and solving VR plugin issues.
-  - It will be a success if even one more person tackles the challenges of VR plugins.
-  - It would be better if we could overcome the challenges of VR plugins.
-- Provide a base for VR plugins
-  - It will be a success if a VR plugin is created based on this.
-  - It would be even better if some VR plugins suitable for the purpose were created.
-  - It will be a great success if the era comes when all humans become VR programmers.
+- Share fundamental knowledge of VR:
+  - Success is archived if even a single person is inspired by the potential of VR creation.
+  - It's even better if individuals feel empowered to develop their own VR plugin programs.
+- Provide a platform for trial and error, facilitating the sharing and resolution of VR plugin-related issues:
+  - Success is marked by one more person engaging with challenges of VR plugins.
+  - It would be ideal if together we colud navigate the complexities of VR plugin development.
+- Serve as a foundation for VR plugin creation:
+  - It is a success if this initiative leads to the creation of a VR plugin.
+  - It would be even better if it results in the creation of VR plugins that perfectly serve their intended purposes.
+  - The ultimate triumph would be ushering in an era where everyone can become a VR progammer.
 
-This project is not intended for practical use. It is important that the project be simple and compact.
+This project is not designed for practical applicaiton. Emphasis is placed on maintaining simplicity and compatctness.
 
 ----
 
 ## Git branch operation
-I will organize special branch operations to keep IL2CPP compliance procedures organized and understandable.
+To maintain an organized and comprehensible structure for IL2CPP compliance procedures, I will implementation specialized branch management strategires.
 
-Branches do not simply grow. I sometimes combine multiple commits, change the order of commits, and organize them.
+Branches do not merely expand linearly. Instead, I will occasionally consolidate multiple commits,
+reorder them, and systematically organize the branch to ensure clarity and maintainability.
 
 ----
 
-## How to start development
-### Prerequisite software
+## Getting Started with Development
+### Required Software
 - Visual Studio Community 2022
-   - separate components
+   - Additional Components:
      - .NET 6.0 runtime
 - Honey Come
 - (Optional) [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
 
-----
-
 ### Preparation
 - Define environment variables.
 
-Used for BepInEx-related DLL references.
+These are used for referencing DLLs related BepInEx.
 
 |Name|Content|Example|
 |----|----|----|
-|HC_VRTrial_GAME_HOME|Honey Come installation directory|C:\ILLGAMES\HoneyCome|
+|HC_VRTrial_GAME_HOME|Directory where Honey Come is installed|C:\ILLGAMES\HoneyCome|
 
-- Open HC_VRTrial/HC_VRTrial.sln and build with configurations "Debug" and "Any CPU".
-- Run HC_VRTrial/Scripts/setup_debug_env.bat.
+- Open `HC_VRTrial/HC_VRTrial.sln` and build it using the "Debug" configuraiton for "Any CPU".
+- Run `HC_VRTrial/Scripts/setup_debug_env.bat`.
 
-Copy the necessary files under HC_VRTrial_GAME_HOME and create a DLL symbolic link.
-Once run, BepInEx will use the latest build of his DLL.
+This script copies the necessary files to the `HC_VRTrial_GAME_HOME` directory and creates a symbolic link for the DLL. Once executed, BepInEx will utilize the most recent build of the DLL.
 
-It can be canceled with clean_debug_env.bat.
+This setup can be reversed by running `clean_debug_env.bat`.
 
-## How to read the source
-The main body of the VR plugin is under the HC_VRTrial/HC_VRTrial project. If you want to know the basics of how to make a VR plugin, read this.
+----
 
-HC_VRTrial/HC_VRTrial/Plugin.cs is the entry point for BepInEx Plugin, so we recommend reading from there.
+## How to Navigate the Source Code
+The core of the VR plugin resides within the `HC_VRTrial/HC_VRTrial` project. If you're keen to understand the fundamentals of creating a VR plugin, start here.
 
-The HC_VRTrial/SteamVRLib_XXX projects are the sources for using the SteamVR Plugin. This is a Unity project source with IL2CPP support.
+The entry point for the BepInEx Plugin is located at `HC_VRTrial/HC_VRTiral/Plugin.cs`. We recommend begignning your exploration from this file.
 
-Basically, the HC_VRTrial/SteamVRLib_XXX project group can be treated as a black box, but there are times when you cannot ignore it when solving a problem.
+The `HC_VRTrial/SteamVRLib_XXX` projects contain the sources for utilizing the SteamVR Plugin, adapted for Unity projects with IL2CPP support.
+
+While the `HC_VRTrial/SteamVRLib_XXX` project group is generally considered a black box, there may be instances during problem-solving where its internals cannot be overlooked.

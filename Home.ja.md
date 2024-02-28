@@ -43,8 +43,8 @@ BepInEx 関連の DLL 参照に使用します。
 |----|----|----|
 |HC_VRTrial_GAME_HOME|Honey Come のインストールディレクトリ|C:\ILLGAMES\HoneyCome|
 
-- HC_VRTrial/HC_VRTrial.sln を開き、構成「Debug」「Any CPU」でビルドします。
-- HC_VRTrial/Scripts/setup_debug_env.bat を実行します。
+- `HC_VRTrial/HC_VRTrial.sln` を開き、構成「Debug」「Any CPU」でビルドします。
+- `HC_VRTrial/Scripts/setup_debug_env.bat` を実行します。
 
 HC_VRTrial_GAME_HOME 配下に必要なファイルのコピーと DLL のシンボリックリンクの作成を行います。
 １度実行すれば BepInEx は最新ビルドの DLL を使用します。
@@ -54,10 +54,10 @@ clean_debug_env.bat で解除できます。
 ----
 
 ## ソースの読み方
-HC_VRTrial/HC_VRTrial プロジェクト配下が VR プラグインの本体です。VR プラグインの作り方の基本を知りたい方はここを読む形になります。
+`HC_VRTrial/HC_VRTrial` プロジェクト配下が VR プラグインの本体です。VR プラグインの作り方の基本を知りたい方はここを読む形になります。
 
-HC_VRTrial/HC_VRTrial/Plugin.cs が BepInEx Plugin のエントリーポイントなのでそこから読み進めるのがお勧めです。
+`HC_VRTrial/HC_VRTrial/Plugin.cs` が BepInEx Plugin のエントリーポイントなのでそこから読み進めるのがお勧めです。
 
-HC_VRTrial/SteamVRLib_XXX プロジェクト群は SteamVR Plugin を使うためのソース群です。Unity プロジェクトのソースに IL2CPP 対応を行ったものになります。
+`HC_VRTrial/SteamVRLib_XXX` プロジェクト群は SteamVR Plugin を使うためのソース群です。Unity プロジェクトのソースに IL2CPP 対応を行ったものになります。
 
-基本的に HC_VRTrial/SteamVRLib_XXX プロジェクト群はブラックボックス扱いで良いですが、課題を解決するにあたって無視できなくなることがあます。
+基本的に `HC_VRTrial/SteamVRLib_XXX` プロジェクト群はブラックボックス扱いで良いですが、課題を解決するにあたって無視できなくなることがあます。
