@@ -42,7 +42,8 @@ These are used for referencing DLLs related BepInEx.
 
 |Name|Content|Example|
 |----|----|----|
-|HC_VRTrial_GAME_HOME|Directory where Honey Come is installed|C:\ILLGAMES\HoneyCome|
+|HC_VRTrial_GAME_HOME|Directory where Honey Come is installed|`C:\ILLGAMES\HoneyCome`|
+|HC_VRTrial_INTEROP_DIR|Directory where BepInEx generates interop DLLs|Standard `C:\ILLGAMES\HoneyCome\BepInEx\interop`<br>With HF Patch `C:\ILLGAMES\HoneyCome\BepInEx\HoneyCome\interop`|
 
 - Open `HC_VRTrial/HC_VRTrial.sln` and build it using the "Debug" configuraiton for "Any CPU".
 - Run `HC_VRTrial/Scripts/setup_debug_env.bat`.

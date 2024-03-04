@@ -42,6 +42,7 @@ BepInEx 関連の DLL 参照に使用します。
 |名前|内容|例|
 |----|----|----|
 |HC_VRTrial_GAME_HOME|Honey Come のインストールディレクトリ|C:\ILLGAMES\HoneyCome|
+|HC_VRTrial_INTEROP_DIR|BepInEx が生成した interop DLL ディレクトリ|標準 `C:\ILLGAMES\HoneyCome\BepInEx\interop`<br>HF Patch 適用時 `C:\ILLGAMES\HoneyCome\BepInEx\HoneyCome\interop`|
 
 - `HC_VRTrial/HC_VRTrial.sln` を開き、構成「Debug」「Any CPU」でビルドします。
 - `HC_VRTrial/Scripts/setup_debug_env.bat` を実行します。
