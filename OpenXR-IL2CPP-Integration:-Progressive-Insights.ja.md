@@ -22,7 +22,7 @@ HMD や VR コントローラーのトラッキングの前提となっている
 
 ### InputControl 属性クラス
 PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
-PropertyAttribute の派生を止め、System.Attribute の派生させて再実装できる可能性がある。
+PropertyAttribute の派生を止め、System.Attribute を派生させて再実装できる可能性がある。
 
 com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
 
