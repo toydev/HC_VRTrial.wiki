@@ -16,6 +16,126 @@
   - RuntimeLoaders/windows/x64/openxr_loader.dll
 
 ## com.unity.inputsystem
+### 概要
 キーボード、マウス、ゲームパッド、タッチ、VRなど、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
 HMD や VR コントローラーのトラッキングの前提となっているっぽい（未確認）。
+
+### InputControl 属性クラス
+PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
+PropertyAttribute の派生を止め、System.Attribute の派生させて再実装できる可能性がある。
+
+その前に以下の参照個所を調査し、再実装の必要性について調査する（未調査）。
+
+- InputBindingComposite.GetExpectedControlLayoutName
+- InputBindingComposite.GetPartNames
+- InputControlLayout.AddControlItemsFromMembers
+
+再実装が必要な場合、上記の参照箇所が機能するように再実装する。
+再実装が不要な場合、全ての InputControl 属性クラスの付与箇所をコメントアウトする。
+
+### [RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] 属性クラス
+関連するコードは以下の通り。
+```
+        static InputSystem()
+        {
+            #if UNITY_EDITOR
+            InitializeInEditor();
+            #else
+            InitializeInPlayer();
+            #endif
+        }
+
+        ////FIXME: Unity is not calling this method if it's inside an #if block that is not
+        ////       visible to the editor; that shouldn't be the case
+        [RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void RunInitializeInPlayer()
+        {
+            // We're using this method just to make sure the class constructor is called
+            // so we don't need any code in here. When the engine calls this method, the
+            // class constructor will be run if it hasn't been run already.
+
+            // IL2CPP has a bug that causes the class constructor to not be run when
+            // the RuntimeInitializeOnLoadMethod is invoked. So we need an explicit check
+            // here until that is fixed (case 1014293).
+            #if !UNITY_EDITOR
+            if (s_Manager == null)
+                InitializeInPlayer();
+            #endif
+        }
+```
+コメントによると IL2CPP 環境（ここでいう IL2CPP 環境とは本来の意味での IL2CPP 環境であり MOD の IL2CPP 環境とは異なる点に注意）において静的コンストラクタの動きに対する対応として RuntimeInitializeOnLoadMethod を使っている。
+
+MOD として上記コードを取り込んだ場合、マネージドコードとして動くので静的コンストラクタも普通に動く。
+
+従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わない。
+
+
+
+### InputSystem/Plugins 配下
+プリプロセッサにより Plugin 配下のビルドを制御している。
+OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要がある（未検討）。
+検討に当たって以下の実装が全体の外観に役に立つ。
+
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
+#if !UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
+        private static void PerformDefaultPluginInitialization()
+        {
+            UISupport.Initialize();
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
+            XInputSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_PS4 || UNITY_PS5 || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
+            DualShockSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA
+            HIDSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_ANDROID
+            Android.AndroidSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_IOS || UNITY_TVOS
+            iOS.iOSSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_OSX
+            OSX.OSXSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_WEBGL
+            WebGL.WebGLSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_OSX || UNITY_STANDALONE_WIN || UNITY_WSA
+            Switch.SwitchSupportHID.Initialize();
+            #endif
+
+            #if UNITY_INPUT_SYSTEM_ENABLE_XR && (ENABLE_VR || UNITY_GAMECORE) && !UNITY_FORCE_INPUTSYSTEM_XR_OFF
+            XR.XRSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_LINUX
+            Linux.LinuxSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS || UNITY_WSA
+            OnScreen.OnScreenSupport.Initialize();
+            #endif
+
+            #if (UNITY_EDITOR || UNITY_STANDALONE) && UNITY_ENABLE_STEAM_CONTROLLER_SUPPORT
+            Steam.SteamSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR
+            UnityRemoteSupport.Initialize();
+            #endif
+        }
+
+#endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
+```
 
