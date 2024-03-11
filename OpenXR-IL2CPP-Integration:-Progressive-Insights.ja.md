@@ -165,6 +165,7 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 - Runtime/UnitySubsystemsManifest.json
 - Runtime/windows/x64/UnityOpenXR.dll
 - RuntimeLoaders/windows/x64/openxr_loader.dll
+
 サブシステムとして認識することを確認できた。
 ```
 [Subsystems] Discovering subsystems at path C:/ILLGAMES/HoneyCome/HoneyCome_Data/UnitySubsystems
