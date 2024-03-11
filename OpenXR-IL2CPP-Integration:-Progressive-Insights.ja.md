@@ -5,9 +5,9 @@
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
 
 ## 取り込みパッケージ
-- com.unity.inputsystem@1.4.4
+- com.unity.inputsystem@1.4.4（メインで試行錯誤中）
   - InputSystem 配下の *.cs（サブディレクトリ含む、InputSystem/Editor は除く）
-- com.unity.xr.management@4.2.0
+- com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
   - Runtime 配下の *.cs
 - com.unity.xr.openxr@1.5.3
   - Runtime 配下の *.cs
@@ -159,3 +159,17 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 #endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
 ```
 
+## com.unity.xr.openxr
+### サブシステム
+以下のファイルをゲームに配置する実験を行った。
+- Runtime/UnitySubsystemsManifest.json
+- Runtime/windows/x64/UnityOpenXR.dll
+- RuntimeLoaders/windows/x64/openxr_loader.dll
+サブシステムとして認識することを確認できた。
+```
+[Subsystems] Discovering subsystems at path C:/ILLGAMES/HoneyCome/HoneyCome_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+```
