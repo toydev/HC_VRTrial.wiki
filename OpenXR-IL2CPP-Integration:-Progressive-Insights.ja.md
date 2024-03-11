@@ -161,6 +161,16 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 #endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
 ```
 
+### InputSystem/Plugins/PlayerInput 配下
+このプラグインは入力をイベントとして扱うことをサポートするもので、
+入力を BroadcastMessage および SendMessage を使ってのメソッド呼び出しに結びつける役割を持っていると思われる。
+
+BroadcastMessage および SendMessage で送信するデータが UnityEngine.InputSystem.InputValue というマネージドコードのインスタンスであるため動かない可能性が高い。
+
+これは UnityEditor で入力を MonoBehaviour のメソッドにバインドして使うといった類の高レベルの機能と思われるので必須ではない。
+
+どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で良い。
+
 ### JsonUtility
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
