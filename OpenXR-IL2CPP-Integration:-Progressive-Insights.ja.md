@@ -35,7 +35,8 @@ PropertyAttribute の派生を止め、System.Attribute の派生させて再実
 
 ### [RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] 属性クラス
 関連するコードは以下の通り。
-```
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
         static InputSystem()
         {
             #if UNITY_EDITOR
@@ -69,7 +70,26 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
 
 従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わない。
 
+### [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+関連するコードは以下の通り。
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
+        // [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RunInitialUpdate()
+        {
+            // Request an initial Update so that user methods such as Start and Awake
+            // can access the input devices.
+            //
+            // NOTE: We use InputUpdateType.None here to run a "null" update. InputManager.OnBeforeUpdate()
+            //       and InputManager.OnUpdate() will both early out when comparing this to their update
+            //       mask but will still restore devices. This means we're not actually processing input,
+            //       but we will force the runtime to push its devices.
+            Update(InputUpdateType.None);
+```
+これは無視できない。SceneManager.sceneLoaded で置き換える。
 
+RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行タイミングは厳密には異なるが、
+com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
 
 ### InputSystem/Plugins 配下
 プリプロセッサにより Plugin 配下のビルドを制御している。
