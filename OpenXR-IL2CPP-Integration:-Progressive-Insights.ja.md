@@ -92,7 +92,7 @@ RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行
 com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
 
 ### InputSystem/Plugins 配下
-プリプロセッサにより Plugin 配下のビルドを制御している。
+プリプロセッサにより Plugins 配下のビルドを制御している。
 OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要がある（未検討）。
 検討に当たって以下の実装が全体の外観に役に立つ。
 
