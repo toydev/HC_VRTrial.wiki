@@ -161,6 +161,13 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 #endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
 ```
 
+### JsonUtility
+JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
+
+Json.NET などマネージドコードで動くライブラリで置き換える必要がある。
+
+しかし、本当に必要なのかは検討が必要である（未検討）。不要ならそれらのコードを無効化するだけで良い。
+
 ## com.unity.xr.openxr
 ### サブシステム
 以下のファイルをゲームに配置する実験を行った。
