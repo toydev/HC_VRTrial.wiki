@@ -24,7 +24,9 @@ HMD や VR コントローラーのトラッキングの前提となっている
 PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
 PropertyAttribute の派生を止め、System.Attribute の派生させて再実装できる可能性がある。
 
-その前に以下の参照個所を調査し、再実装の必要性について調査する（未調査）。
+com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
+
+以下の参照個所を調査し、再実装の必要性について調査する（未調査）。
 
 - InputBindingComposite.GetExpectedControlLayoutName
 - InputBindingComposite.GetPartNames
