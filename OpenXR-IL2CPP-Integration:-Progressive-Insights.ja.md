@@ -32,6 +32,8 @@ com.unity.xr.openxr に使っている箇所が多数存在する（確認済み
 - InputBindingComposite.GetPartNames
 - InputControlLayout.AddControlItemsFromMembers
 
+(上記、調査中）UnityEngine.InputSystem.XR.XRLayoutBuilder から使っているかも…？
+
 再実装が必要な場合、上記の参照箇所が機能するように再実装する。
 再実装が不要な場合、全ての InputControl 属性クラスの付与箇所をコメントアウトする。
 
