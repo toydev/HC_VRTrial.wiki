@@ -5,11 +5,17 @@
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
 
 ## 取り込みパッケージ
+- 「を整理していく場所です。
+
+## 前提
+- [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
+
+## 取り込みパッケージ
 - com.unity.inputsystem@1.4.4（メインで試行錯誤中）
   - InputSystem 配下の *.cs（サブディレクトリ含む、InputSystem/Editor は除く）
 - com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
   - Runtime 配下の *.cs
-- com.unity.xr.openxr@1.5.3
+- [com.unity.xr.openxr@1.5.3](/OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
   - Runtime 配下の *.cs
   - Runtime/UnitySubsystemsManifest.json
   - Runtime/windows/x64/UnityOpenXR.dll
