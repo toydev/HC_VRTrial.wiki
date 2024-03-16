@@ -187,9 +187,21 @@ BroadcastMessage および SendMessage で送信するデータが UnityEngine.I
 ## JsonUtility
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
-Json.NET などマネージドコードで動くライブラリで置き換える必要がある。
+Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討）。
 
-しかし、本当に必要なのかは検討が必要である（未検討）。不要ならそれらのコードを無効化するだけで良い。
+いったん以下のダミー実装を追加してコンパイルエラーを回避する。
+
+```
+namespace UnityEngine.InputSystem
+{
+    internal class JsonUtility
+    {
+        public static T FromJson<T>(string json) => default(T);
+        public static string ToJson(object obj) => "";
+        public static string ToJson(object obj, bool prettyPrint) => "";
+    }
+}
+```
 
 ## UnityEngine.InputSystem.LowLevel.InputEvent
 以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
