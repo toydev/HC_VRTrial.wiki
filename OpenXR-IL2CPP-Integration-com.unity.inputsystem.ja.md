@@ -24,21 +24,17 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |RuntimeInitializeOnLoadMethod|後述|動作に関連|
 
 ### 属性クラス: InputControl
-PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
-PropertyAttribute の派生を止め、System.Attribute を派生させて再実装できる可能性がある。
-
 com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
 
-以下の参照個所を調査し、再実装の必要性について調査する（未調査）。
+以下がリフレクションを使って属性クラスを参照している箇所である。
 
 - InputBindingComposite.GetExpectedControlLayoutName
 - InputBindingComposite.GetPartNames
 - InputControlLayout.AddControlItemsFromMembers
 
-(上記、調査中）UnityEngine.InputSystem.XR.XRLayoutBuilder から使っているかも…？
+断言できるところまで詳しく調査していないが OpenXR に関係しそうな UnityEngine.InputSystem.XR.XRLayoutBuilder から辿って使っている可能性高い。
 
-再実装が必要な場合、上記の参照箇所が機能するように再実装する。
-再実装が不要な場合、全ての InputControl 属性クラスの付与箇所をコメントアウトする。
+System.Attribute の派生で切り替えて、属性クラスとして機能させる方針とする。
 
 ### 属性クラス: RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
 関連するコードは以下の通り。
@@ -75,7 +71,7 @@ com.unity.xr.openxr に使っている箇所が多数存在する（確認済み
 
 MOD として上記コードを取り込んだ場合、マネージドコードとして動くので静的コンストラクタも普通に動く。
 
-従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わない。
+従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わないと判断する。
 
 ### 属性クラス: RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
 関連するコードは以下の通り。
