@@ -2,6 +2,27 @@
 キーボード、マウス、ゲームパッド、タッチ、VRなど、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
 HMD や VR コントローラーのトラッキングの前提となっているっぽい（未確認）。
 
+## 属性クラス
+IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
+
+一方で UnityEditor／シリアライズ／表明などのほとんどの属性クラスはコメントアウトしてよい。
+
+Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せず使うとコンパイルエラーになるため、コンパイルエラーを目印に属性クラスの問題に対処していく。
+
+|属性クラス|対応|補足|
+|----|----|----|
+|AddComponentMenu|コメントアウト|UnityEditor に関連、MOD に無関係|
+|ExecuteInEditMode|コメントアウト|UnityEditor に関連、MOD に無関係|
+|FormerlySerializedAs|コメントアウト|シリアライズに関連、MOD に無関係|
+|HideInInspector|コメントアウト|UnityEditor に関連、MOD に無関係|
+|HelpURL|コメントアウト|UnityEditor に関連、MOD に無関係|
+|Min|コメントアウト|表明系、省略可|
+|InputControl|後述|InputSystem の主要機能に関連|
+|Preserve|コメントアウト|IL2CPP ビルドに関連、MOD に無関係|
+|SerializeField|コメントアウト|シリアライズに関連、MOD に無関係|
+|Tooltip|コメントアウト|UnityEditor に関連、MOD に無関係|
+|RuntimeInitializeOnLoadMethod|後述|動作に関連|
+
 ## InputControl 属性クラス
 PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
 PropertyAttribute の派生を止め、System.Attribute を派生させて再実装できる可能性がある。
