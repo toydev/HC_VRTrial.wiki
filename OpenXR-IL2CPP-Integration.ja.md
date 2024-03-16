@@ -15,7 +15,7 @@
   - InputSystem 配下の *.cs（サブディレクトリ含む、InputSystem/Editor は除く）
 - com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
   - Runtime 配下の *.cs
-- [com.unity.xr.openxr@1.5.3](/OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
+- [com.unity.xr.openxr@1.5.3](OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
   - Runtime 配下の *.cs
   - Runtime/UnitySubsystemsManifest.json
   - Runtime/windows/x64/UnityOpenXR.dll
