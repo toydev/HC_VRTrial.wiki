@@ -19,9 +19,9 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |Min|コメントアウト|表明系|
 |InputControl|後述|InputSystem の主要機能に関連|
 |Preserve|コメントアウト|ビルド系|
+|RuntimeInitializeOnLoadMethod|後述|動作に関連|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
-|RuntimeInitializeOnLoadMethod|後述|動作に関連|
 
 ### 属性クラス: InputControl
 com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
@@ -173,7 +173,7 @@ BroadcastMessage および SendMessage で送信するデータが UnityEngine.I
 どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で十分であると想像する。
 
 ## InputSystem/Devices/Remote 配下
-シリアライズ周りのコンパイルを通すのが難しそうな。MOD には無関係な実装なので取り込みをスキップしたい。
+シリアライズ周りのコンパイルを通すのが難しそう。MOD には無関係な実装なので取り込みをスキップしたい。
 
 使っている実装が以下の通り二か所あるのでコメントアウトして様子を見る。
 
