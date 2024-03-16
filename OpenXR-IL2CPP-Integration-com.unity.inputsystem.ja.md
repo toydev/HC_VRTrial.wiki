@@ -2,7 +2,7 @@
 キーボード、マウス、ゲームパッド、タッチ、VRなど、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
 HMD や VR コントローラーのトラッキングの前提となっているっぽい（未確認）。
 
-## 属性クラス
+## 属性クラスの対応
 IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
 
 一方で UnityEditor／シリアライズ／表明などのほとんどの属性クラスはコメントアウトしてよい。
@@ -23,7 +23,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |Tooltip|コメントアウト|UnityEditor に関連、MOD に無関係|
 |RuntimeInitializeOnLoadMethod|後述|動作に関連|
 
-## InputControl 属性クラス
+### 属性クラス: InputControl
 PropertyAttribute の派生（大元は Il2CppSystem.Attribute）になってしまい属性クラスとして機能しなくなってしまっている。
 PropertyAttribute の派生を止め、System.Attribute を派生させて再実装できる可能性がある。
 
@@ -40,7 +40,7 @@ com.unity.xr.openxr に使っている箇所が多数存在する（確認済み
 再実装が必要な場合、上記の参照箇所が機能するように再実装する。
 再実装が不要な場合、全ての InputControl 属性クラスの付与箇所をコメントアウトする。
 
-## [RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] 属性クラス
+### 属性クラス: RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
 関連するコードは以下の通り。
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
@@ -77,7 +77,7 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
 
 従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わない。
 
-## [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+### 属性クラス: RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
 関連するコードは以下の通り。
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
