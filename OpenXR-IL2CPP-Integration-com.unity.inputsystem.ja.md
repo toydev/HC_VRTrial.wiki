@@ -178,3 +178,15 @@ JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書�
 Json.NET などマネージドコードで動くライブラリで置き換える必要がある。
 
 しかし、本当に必要なのかは検討が必要である（未検討）。不要ならそれらのコードを無効化するだけで良い。
+
+## UnityEngine.InputSystem.LowLevel.InputEvent
+以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
+```
+        [FieldOffset(0)]
+        private NativeInputEvent m_Event;
+```
+Il2CppInterop によって UnityEngineInternal.Input.NativeInputEvent の詳細なフィールドの定義がなくなったのが原因のようである。
+
+InputEvent 自体も struct であり、また、m_Event の利用は InputEvent 内で閉じてそう。
+
+元々の NativeInputEvent の定義を再実装して置き換えてみる。
