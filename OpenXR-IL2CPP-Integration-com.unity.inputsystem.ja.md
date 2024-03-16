@@ -172,6 +172,18 @@ BroadcastMessage および SendMessage で送信するデータが UnityEngine.I
 
 どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で十分であると想像する。
 
+## InputSystem/Devices/Remote 配下
+シリアライズ周りのコンパイルを通すのが難しそうな。MOD には無関係な実装なので取り込みをスキップしたい。
+
+使っている実装が以下の通り二か所あるのでコメントアウトして様子を見る。
+
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
+        public static InputRemoting remoting => s_Remote;
+        // ...
+        internal static InputRemoting s_Remote;
+```
+
 ## JsonUtility
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
