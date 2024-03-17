@@ -344,3 +344,10 @@ InputEvent 自体も struct であり、また、m_Event の利用は InputEvent
 Unity.Collections.NativeArray<T> が Il2CppInterop によって IDiposable を実装していないため using でコンパイルエラーが出る。
 
 using を解除し try ～ finally で自前で Dispose を実行する形に書き換える。
+
+### UnityEngine.Pool.ListPool<T> 関連
+IL2CPP の stripping によって UnityEngine.Pool.ListPool<T> がなくなっているためコンパイルエラーが出る。
+
+UnityEngine.Pool.ListPool<T> はリストの繰り返し利用を効率化するためのプール実装である。
+
+とりあえず単純に new List<T> で起き変える。性能に問題が出た場合に独自のプール実装で置き換えることを考える。
