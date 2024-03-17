@@ -199,9 +199,113 @@ RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行
 com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
 
 ----
-## 5. 個別対応
+
+## 5. イベント関連
+### NativeInputSystem.onUpdate
+本対応の一番の問題個所になっている。**Il2CppInterop の機能変更が必要かもしれない。**
+
+- NativeInputSystem.onUpdate は UnityEngineInternal.Input.NativeUpdateCallback である。
+- UnityEngineInternal.Input.NativeUpdateCallback の元々の定義は以下の通りである。
+
+```
+internal unsafe delegate void NativeUpdateCallback(NativeInputUpdateType updateType, NativeInputEventBuffer* buffer);
+```
+
+- Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, NativeInputEventBuffer*>( ... )) で delegate インスタンスを取得したいが、C# にポインター（NativeInputEventBuffer* のこと）はジェネリクスで扱えないという制限があるため書けない。 
+- 対応策として IntPtr で置き換えたいが、Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate の内部に IL2CPP が持っている型定義との厳密な一致チェックがあり、置き換えができない。
+
+現時点ではいったん Il2CppInterop に以下の変更を加えた独自改変バージョンを使った環境で試そうとしている。
+
+```
+public static class DelegateSupport
+{
+    // ...
+    public static TIl2Cpp? ConvertDelegate<TIl2Cpp>(Delegate @delegate) where TIl2Cpp : Il2CppObjectBase
+    {
+        // ...
+
+        for (var i = 0; i < nativeParameters.Count; i++)
+        {
+            // ...
+
+            if (nativeType.IsPrimitive || managedType.IsPrimitive)
+            {
+                /* 厳密な型チェックを無効にして IntPtr への置き換えを通す。もしも Il2CppInterop にフィードバックするならば本格的に何をするべきか本質を追う必要がある。
+                if (nativeType.FullName != managedType.FullName)
+                    throw new ArgumentException(
+                        $"Parameter type mismatch at parameter {i}: {nativeType.FullName} != {managedType.FullName}");
+                */
+
+                continue;
+            }
+
+            // ...
+        }
+
+        // ...
+    }
+}
+```
+
+上記を前提に以下の通り実装する。
+
+```
+namespace UnityEngine.InputSystem.LowLevel
+{
+    internal class NativeInputRuntime : IInputRuntime
+    {
+        // ...
+
+        public unsafe InputUpdateDelegate onUpdate
+        {
+            get => m_OnUpdate;
+            set
+            {
+                if (value != null)
+                    NativeInputSystem.onUpdate = DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, IntPtr>(
+                        (updateType, eventBufferIntPtr) =>
+                    {
+                        unsafe
+                        {
+                            // IntPtr で受けたものを unsafe 内で NativeInputEventBuffer* にキャストする。
+                            var eventBufferPtr = (NativeInputEventBuffer*)eventBufferIntPtr;
+                            // ...
+                        }
+                    }));
+                else
+                    NativeInputSystem.onUpdate = null;
+                m_OnUpdate = value;
+            }
+        }
+
+        // ...
+    }
+}
+```
+
+----
+
+## 6. 個別対応
+### Debug.LogException 関連
+Debug.LogException の引数が System.Exception から Il2CppSystem.Exception に変わっているので、それによってコンパイルエラーが発生する。
+
+以下の実装を追加して置き換える。
+
+```
+namespace UnityEngine.InputSystem;
+
+public class DebugEx
+{
+    public static void LogException(System.Exception e)
+    {
+        Debug.LogError(e.Message);
+        Debug.LogError(e.StackTrace);
+    }
+}
+```
+
 ### ISerializationCallbackReceiver 関連
-Il2CppInterop によってインターフェイスから具象クラスに変わってしまっており、それによってコンパイルエラーが発生する。
+Il2CppInterop によってインターフェイスから具象クラスに変わっているので、それによってコンパイルエラーが発生する。
 
 シリアライズ関連の実装は不要と判断し、ISerializationCallbackReceiver の実装をコメントアウトする。
 
