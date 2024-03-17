@@ -211,7 +211,7 @@ com.unity.inputsystem を使ったプログラムはマネージドコード側�
 internal unsafe delegate void NativeUpdateCallback(NativeInputUpdateType updateType, NativeInputEventBuffer* buffer);
 ```
 
-- Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, NativeInputEventBuffer*>( ... )) で delegate インスタンスを取得したいが、C# にポインター（NativeInputEventBuffer* のこと）はジェネリクスで扱えないという制限があるため書けない。 
+- Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, NativeInputEventBuffer*>( ... )) で delegate インスタンスを取得したいが、ポインター（NativeInputEventBuffer* のこと）はジェネリクスで扱えないという制限が C# にあるため書けない。 
 - 対応策として IntPtr で置き換えたいが、Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate の内部に IL2CPP が持っている型定義との厳密な一致チェックがあり、置き換えができない。
 
 現時点ではいったん Il2CppInterop に以下の変更を加えた独自改変バージョンを使った環境で試そうとしている。
