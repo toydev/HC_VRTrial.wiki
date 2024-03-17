@@ -1,8 +1,112 @@
-## 概要
+## 1. 概要
 キーボード、マウス、ゲームパッド、タッチ、VRなど、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
 HMD や VR コントローラーのトラッキングの前提となっているっぽい（未確認）。
 
-## 属性クラスの対応
+----
+
+## 2. ディレクトリ毎の分析と対応
+### InputSystem/Plugins 配下
+プリプロセッサにより Plugins 配下のビルドを制御している。
+OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要がある（後述）。
+検討に当たって以下の実装が全体の外観に役に立つ。
+
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
+#if !UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
+        private static void PerformDefaultPluginInitialization()
+        {
+            UISupport.Initialize();
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
+            XInputSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_PS4 || UNITY_PS5 || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
+            DualShockSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA
+            HIDSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_ANDROID
+            Android.AndroidSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_IOS || UNITY_TVOS
+            iOS.iOSSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_OSX
+            OSX.OSXSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_WEBGL
+            WebGL.WebGLSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_OSX || UNITY_STANDALONE_WIN || UNITY_WSA
+            Switch.SwitchSupportHID.Initialize();
+            #endif
+
+            #if UNITY_INPUT_SYSTEM_ENABLE_XR && (ENABLE_VR || UNITY_GAMECORE) && !UNITY_FORCE_INPUTSYSTEM_XR_OFF
+            XR.XRSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_STANDALONE_LINUX
+            Linux.LinuxSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS || UNITY_WSA
+            OnScreen.OnScreenSupport.Initialize();
+            #endif
+
+            #if (UNITY_EDITOR || UNITY_STANDALONE) && UNITY_ENABLE_STEAM_CONTROLLER_SUPPORT
+            Steam.SteamSupport.Initialize();
+            #endif
+
+            #if UNITY_EDITOR
+            UnityRemoteSupport.Initialize();
+            #endif
+        }
+
+#endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
+```
+
+### InputSystem/Plugins/PlayerInput 配下
+このプラグインは入力をイベントとして扱うことをサポートするもので、
+入力を BroadcastMessage および SendMessage を使ってのメソッド呼び出しに結びつける役割を持っていると思われる。
+
+BroadcastMessage および SendMessage で送信するデータが UnityEngine.InputSystem.InputValue というマネージドコードのインスタンスであるため動かない可能性が高い。
+
+これは UnityEditor で入力を MonoBehaviour のメソッドにバインドして使うといった類の高レベルの機能と考えられ必須ではないので削除する。
+
+どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で十分であると想像する。
+
+### InputSystem/Devices/Remote 配下
+シリアライズ周りのコンパイルを通すのが難しそう。MOD には無関係な実装であるため取り込みをスキップする。
+
+使っている実装が以下の通り二か所あるのでコメントアウトする。
+
+- InputSystem/InputSystem.cs
+```C#:InputSystem/InputSystem.cs
+        public static InputRemoting remoting => s_Remote;
+        // ...
+        internal static InputRemoting s_Remote;
+```
+
+----
+
+## 3. コンパイルシンボルの決定
+InputSystem/Plugins 配下のディレクトリ分析にてプラグインに関連したプリプロセッサの実装があることがわかった。その他、Unity でよくある Unity のバージョンに関連するプリプロセッサの実装がある。「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを以下の通りとした。
+
+```
+UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SYSTEM_ENABLE_XR;ENABLE_VR
+```
+
+----
+
+## 4. 属性クラスの対応
 IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
 
 一方で ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよい。
@@ -94,96 +198,6 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
 RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行タイミングは厳密には異なるが、
 com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
 
-## InputSystem/Plugins 配下
-プリプロセッサにより Plugins 配下のビルドを制御している。
-OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要がある（未検討）。
-検討に当たって以下の実装が全体の外観に役に立つ。
-
-- InputSystem/InputSystem.cs
-```C#:InputSystem/InputSystem.cs
-#if !UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
-        private static void PerformDefaultPluginInitialization()
-        {
-            UISupport.Initialize();
-
-            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
-            XInputSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_PS4 || UNITY_PS5 || UNITY_WSA || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS
-            DualShockSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WSA
-            HIDSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_ANDROID
-            Android.AndroidSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_IOS || UNITY_TVOS
-            iOS.iOSSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_STANDALONE_OSX
-            OSX.OSXSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_WEBGL
-            WebGL.WebGLSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_STANDALONE_OSX || UNITY_STANDALONE_WIN || UNITY_WSA
-            Switch.SwitchSupportHID.Initialize();
-            #endif
-
-            #if UNITY_INPUT_SYSTEM_ENABLE_XR && (ENABLE_VR || UNITY_GAMECORE) && !UNITY_FORCE_INPUTSYSTEM_XR_OFF
-            XR.XRSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_STANDALONE_LINUX
-            Linux.LinuxSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR || UNITY_ANDROID || UNITY_IOS || UNITY_TVOS || UNITY_WSA
-            OnScreen.OnScreenSupport.Initialize();
-            #endif
-
-            #if (UNITY_EDITOR || UNITY_STANDALONE) && UNITY_ENABLE_STEAM_CONTROLLER_SUPPORT
-            Steam.SteamSupport.Initialize();
-            #endif
-
-            #if UNITY_EDITOR
-            UnityRemoteSupport.Initialize();
-            #endif
-        }
-
-#endif // UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
-```
-
-## InputSystem/Plugins/PlayerInput 配下
-このプラグインは入力をイベントとして扱うことをサポートするもので、
-入力を BroadcastMessage および SendMessage を使ってのメソッド呼び出しに結びつける役割を持っていると思われる。
-
-BroadcastMessage および SendMessage で送信するデータが UnityEngine.InputSystem.InputValue というマネージドコードのインスタンスであるため動かない可能性が高い。
-
-これは UnityEditor で入力を MonoBehaviour のメソッドにバインドして使うといった類の高レベルの機能と思われるので必須ではない（現段階では実装を削除する予定）。
-
-どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で十分であると想像する。
-
-## InputSystem/Devices/Remote 配下
-シリアライズ周りのコンパイルを通すのが難しそう。MOD には無関係な実装なので取り込みをスキップしたい。
-
-使っている実装が以下の通り二か所あるのでコメントアウトして様子を見る。
-
-- InputSystem/InputSystem.cs
-```C#:InputSystem/InputSystem.cs
-        public static InputRemoting remoting => s_Remote;
-        // ...
-        internal static InputRemoting s_Remote;
-```
-
 ## JsonUtility
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
@@ -203,7 +217,9 @@ namespace UnityEngine.InputSystem
 }
 ```
 
-## UnityEngine.InputSystem.LowLevel.InputEvent
+----
+## 5. 個別対応
+### UnityEngine.InputSystem.LowLevel.InputEvent
 以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
 ```
         [FieldOffset(0)]
@@ -215,7 +231,7 @@ InputEvent 自体も struct であり、また、m_Event の利用は InputEvent
 
 元々の NativeInputEvent の定義を再実装して置き換えてみる。
 
-## Unity.Collections.NativeArray<T>
+### Unity.Collections.NativeArray<T>
 Unity.Collections.NativeArray<T> が Il2CppInterop によって IDiposable を実装していないため using でコンパイルエラーが出る。
 
 using を解除し try ～ finally で自前で Dispose を実行する形に書き換える。
