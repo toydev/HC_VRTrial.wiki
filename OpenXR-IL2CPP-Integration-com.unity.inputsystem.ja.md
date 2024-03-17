@@ -198,10 +198,17 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
 RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行タイミングは厳密には異なるが、
 com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
 
-## JsonUtility
+----
+## 5. 個別対応
+### ISerializationCallbackReceiver 関連
+Il2CppInterop によってインターフェイスから具象クラスに変わってしまっており、それによってコンパイルエラーが発生する。
+
+シリアライズ関連の実装は不要と判断し、ISerializationCallbackReceiver の実装をコメントアウトする。
+
+### JsonUtility 関連
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
-Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討）。
+Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討、動かしてみて考える）。
 
 いったん以下のダミー実装を追加してコンパイルエラーを回避する。
 
@@ -217,9 +224,7 @@ namespace UnityEngine.InputSystem
 }
 ```
 
-----
-## 5. 個別対応
-### UnityEngine.InputSystem.LowLevel.InputEvent
+### UnityEngine.InputSystem.LowLevel.InputEvent 関連
 以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
 ```
         [FieldOffset(0)]
@@ -231,7 +236,7 @@ InputEvent 自体も struct であり、また、m_Event の利用は InputEvent
 
 元々の NativeInputEvent の定義を再実装して置き換えてみる。
 
-### Unity.Collections.NativeArray<T>
+### Unity.Collections.NativeArray<T> 関連
 Unity.Collections.NativeArray<T> が Il2CppInterop によって IDiposable を実装していないため using でコンパイルエラーが出る。
 
 using を解除し try ～ finally で自前で Dispose を実行する形に書き換える。
