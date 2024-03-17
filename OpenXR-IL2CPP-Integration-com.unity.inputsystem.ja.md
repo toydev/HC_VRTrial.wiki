@@ -230,11 +230,11 @@ public static class DelegateSupport
 
             if (nativeType.IsPrimitive || managedType.IsPrimitive)
             {
-                /* 厳密な型チェックを無効にして IntPtr への置き換えを通す。もしも Il2CppInterop にフィードバックするならば本格的に何をするべきか本質を追う必要がある。
-                if (nativeType.FullName != managedType.FullName)
+                // 変更前の if 文：if (nativeType.FullName != managedType.FullName)
+                // ポインター型だったら IntPtr への変更を許容する。
+                if ((nativeType.IsPointer && managedType.FullName != typeof(IntPtr).FullName) || (!nativeType.IsPointer && nativeType.FullName != managedType.FullName))
                     throw new ArgumentException(
                         $"Parameter type mismatch at parameter {i}: {nativeType.FullName} != {managedType.FullName}");
-                */
 
                 continue;
             }
