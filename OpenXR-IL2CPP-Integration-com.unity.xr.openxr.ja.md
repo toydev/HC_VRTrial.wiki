@@ -12,3 +12,10 @@
 [Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
 [Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
 ```
+
+## 属性クラスの対応
+|属性クラス|対応|補足|
+|----|----|----|
+|FormerlySerializedAs|コメントアウト|シリアライズ系|
+|HideInInspector|コメントアウト|UnityEditor 系|
+|SerializeField|コメントアウト|シリアライズ系|
