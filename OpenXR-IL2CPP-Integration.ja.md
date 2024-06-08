@@ -5,12 +5,6 @@
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
 
 ## 取り込みパッケージ
-- 「を整理していく場所です。
-
-## 前提
-- [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
-
-## 取り込みパッケージ
 - [com.unity.inputsystem@1.4.4](OpenXR-IL2CPP-Integration-com.unity.inputsystem.ja)（コンパイルエラー除去済み）
   - InputSystem 配下の *.cs（サブディレクトリ含む、Editor, Plugins/PlayerInput, Devices/Remote は除く）
 - com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
