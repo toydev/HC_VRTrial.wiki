@@ -1,18 +1,3 @@
-## サブシステム
-以下のファイルをゲームに配置する実験を行った。
-- Runtime/UnitySubsystemsManifest.json
-- Runtime/windows/x64/UnityOpenXR.dll
-- RuntimeLoaders/windows/x64/openxr_loader.dll
-
-サブシステムとして認識することを確認できた。
-```
-[Subsystems] Discovering subsystems at path C:/ILLGAMES/HoneyCome/HoneyCome_Data/UnitySubsystems
-[Subsystems] No descriptors matched for  examples in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
-[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
-[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
-[Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
-```
-
 ## 属性クラスの対応
 |属性クラス|対応|補足|
 |----|----|----|
@@ -33,3 +18,32 @@ Unity 本体もしくは UnityOpenXR.dll のネイティブコードコールバ
 Update などで openxr_loader.dll の低レベル API を通じて XR デバイスの状態をポーリングするような実装になるのではないかと想像する。
 
 まだ、想像しているだけ。
+
+## サブシステム
+### 実験
+以下のファイルをゲームに配置する実験を行った。
+- Runtime/UnitySubsystemsManifest.json
+- Runtime/windows/x64/UnityOpenXR.dll
+- RuntimeLoaders/windows/x64/openxr_loader.dll
+
+サブシステムとして認識することを確認できた。
+```
+[Subsystems] Discovering subsystems at path C:/ILLGAMES/HoneyCome/HoneyCome_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+```
+
+### ジェネリクス方式から文字列 ID 方式にサブシステムの識別方式を変更
+IL2CPP でジェネリクスを扱うのは難しいので XRDisplaySubsystem / XRInputSubsystem を全般的にIntegratedSubsystem として扱い、識別が必要な場合は追加した以下の定数を使って識別する形で全体的に書き換える。
+
+```
+    public partial class OpenXRLoaderBase : XRLoaderHelper
+    {
+        public const string OPEN_XR_DISPLAY = "OpenXR Display";
+        public const string OPEN_XR_INPUT = "OpenXR Input";
+```
+
+また、IntegratedSubsystem には IL2CPP の stripping により消失し、かつ Il2CppInterop による復元がうまくいっていないメソッドがいくつか存在するので手動で代替を実装し置き換えるなどして補う。
+
