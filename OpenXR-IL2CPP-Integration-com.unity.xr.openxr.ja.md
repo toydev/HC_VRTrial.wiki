@@ -18,6 +18,7 @@
 |----|----|----|
 |AOT.MonoPInvokeCallback|要検討|ネイティブコードとのブリッジ|
 |FormerlySerializedAs|コメントアウト|シリアライズ系|
+|Preserve|コメントアウト|ビルド系|
 |HideInInspector|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 
