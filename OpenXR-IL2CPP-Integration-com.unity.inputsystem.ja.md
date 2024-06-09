@@ -295,7 +295,7 @@ Debug.LogException の引数が System.Exception から Il2CppSystem.Exception �
 以下の実装を追加して置き換える。
 
 ```
-namespace UnityEngine.InputSystem;
+namespace UnityEngine;
 
 public class DebugEx
 {
