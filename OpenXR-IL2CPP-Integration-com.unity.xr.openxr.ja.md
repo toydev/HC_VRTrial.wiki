@@ -47,3 +47,34 @@ IL2CPP でジェネリクスを扱うのは難しいので XRDisplaySubsystem / 
 
 また、IntegratedSubsystem には IL2CPP の stripping により消失し、かつ Il2CppInterop による復元がうまくいっていないメソッドがいくつか存在するので手動で代替を実装し置き換えるなどして補う。
 
+----
+
+## イベント関連
+### Application.onBeforeRender
+RenderPipelineManager.beginContextRendering に置き換える。
+
+----
+
+## 個別対応
+### Debug.LogException 関連
+Debug.LogException の引数が System.Exception から Il2CppSystem.Exception に変わっているので、それによってコンパイルエラーが発生する。
+
+以下の実装を追加して置き換える。
+
+```
+namespace UnityEngine;
+
+public class DebugEx
+{
+    public static void LogException(System.Exception e)
+    {
+        Debug.LogError(e.Message);
+        Debug.LogError(e.StackTrace);
+    }
+}
+```
+
+### EyeTrackingUsages のコメントアウト
+InputFeatureUsage のジェネリクスに関するコンパイルエラーの対応として EyeTrackingUsages 全体をコメントアウトする。
+
+視線インタラクションに関連するものらしく無くても直ちに問題にならないと判断した。
