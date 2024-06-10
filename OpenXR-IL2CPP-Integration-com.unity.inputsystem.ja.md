@@ -355,3 +355,25 @@ IL2CPP の stripping によって UnityEngine.Pool.ListPool<T> がなくなっ�
 UnityEngine.Pool.ListPool<T> はリストの繰り返し利用を効率化するためのプール実装である。
 
 とりあえず単純に new List<T> で起き変える。性能に問題が出た場合に独自のプール実装で置き換えることを考える。
+
+----
+
+## 5. 実行時エラー対応
+### 5.1. ClassInjector の適用
+MonoBehaviour / ScriptableObject のクラスに以下の静的コンストラクタを追加する。
+```
+static Xxx()
+{
+    Il2CppInterop.Runtime.Injection.ClassInjector.RegisterTypeInIl2Cpp<Xxx>();
+}
+```
+対象は以下の通り。
+- UnityEngine.InputSystem.InputActionAsset
+- UnityEngine.InputSystem.InputActionReference
+- UnityEngine.InputSystem.InputSettings
+- UnityEngine.InputSystem.InputSystemObject
+- UnityEngine.InputSystem.EnhancedTouch.TouchSimulation
+- UnityEngine.InputSystem.OnScreen.OnScreenControl
+- UnityEngine.InputSystem.UI.VirtualMouseInput
+- UnityEngine.InputSystem.XR.TrackedPoseDriver
+
