@@ -106,7 +106,8 @@ UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SY
 
 ----
 
-## 4. 属性クラスの対応
+## 4. ビルドエラー対応
+### 4.1. 属性クラスの対応
 IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
 
 一方で ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよい。
@@ -127,7 +128,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
 
-### 属性クラス: InputControl
+#### 属性クラス: InputControl
 com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
 
 以下がリフレクションを使って属性クラスを参照している箇所である。
@@ -140,7 +141,7 @@ com.unity.xr.openxr に使っている箇所が多数存在する（確認済み
 
 System.Attribute の派生で切り替えて、属性クラスとして機能させる方針とする。
 
-### 属性クラス: RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
+#### 属性クラス: RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
 関連するコードは以下の通り。
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
@@ -177,7 +178,7 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
 
 従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わないと判断する。
 
-### 属性クラス: RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
+#### 属性クラス: RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
 関連するコードは以下の通り。
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
@@ -200,8 +201,8 @@ com.unity.inputsystem を使ったプログラムはマネージドコード側�
 
 ----
 
-## 5. イベント関連
-### NativeInputSystem.onUpdate
+### 4.2. イベント関連
+#### NativeInputSystem.onUpdate
 本対応の一番の問題個所になっている。**Il2CppInterop の機能変更が必要かもしれない。**
 
 - NativeInputSystem.onUpdate は UnityEngineInternal.Input.NativeUpdateCallback である。
@@ -283,13 +284,13 @@ namespace UnityEngine.InputSystem.LowLevel
 }
 ```
 
-### その他
+#### その他
 NativeInputSystem 周りに他にもいくつかイベント周りでコンパイルエラーが発生するが、ちょっとがんばればなんとかなる。
 
 ----
 
-## 6. 個別対応
-### Debug.LogException 関連
+### 4.3. 個別対応
+#### Debug.LogException 関連
 Debug.LogException の引数が System.Exception から Il2CppSystem.Exception に変わっているので、それによってコンパイルエラーが発生する。
 
 以下の実装を追加して置き換える。
@@ -307,12 +308,12 @@ public class DebugEx
 }
 ```
 
-### ISerializationCallbackReceiver 関連
+#### ISerializationCallbackReceiver 関連
 Il2CppInterop によってインターフェイスから具象クラスに変わっているので、それによってコンパイルエラーが発生する。
 
 シリアライズ関連の実装は不要と判断し、ISerializationCallbackReceiver の実装をコメントアウトする。
 
-### JsonUtility 関連
+#### JsonUtility 関連
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
 
 Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討、動かしてみて考える）。
@@ -331,7 +332,7 @@ namespace UnityEngine.InputSystem
 }
 ```
 
-### UnityEngine.InputSystem.LowLevel.InputEvent 関連
+#### UnityEngine.InputSystem.LowLevel.InputEvent 関連
 以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
 ```
         [FieldOffset(0)]
@@ -343,12 +344,12 @@ InputEvent 自体も struct であり、また、m_Event の利用は InputEvent
 
 元々の NativeInputEvent の定義を再実装して置き換えてみる。
 
-### Unity.Collections.NativeArray<T> 関連
+#### Unity.Collections.NativeArray<T> 関連
 Unity.Collections.NativeArray<T> が Il2CppInterop によって IDiposable を実装していないため using でコンパイルエラーが出る。
 
 using を解除し try ～ finally で自前で Dispose を実行する形に書き換える。
 
-### UnityEngine.Pool.ListPool<T> 関連
+#### UnityEngine.Pool.ListPool<T> 関連
 IL2CPP の stripping によって UnityEngine.Pool.ListPool<T> がなくなっているためコンパイルエラーが出る。
 
 UnityEngine.Pool.ListPool<T> はリストの繰り返し利用を効率化するためのプール実装である。
