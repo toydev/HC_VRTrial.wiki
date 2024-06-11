@@ -314,20 +314,16 @@ Il2CppInterop によってインターフェイスから具象クラスに変わ
 シリアライズ関連の実装は不要と判断し、ISerializationCallbackReceiver の実装をコメントアウトする。
 
 #### JsonUtility 関連
-JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。
-
-Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討、動かしてみて考える）。
-
-いったん以下のダミー実装を追加してコンパイルエラーを回避する。 → 実行時エラーにつながってしまったので実装の置き換えが必要である。
+JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。Json.NET で置き換える。実装すべきメソッドは以下の通り。
 
 ```
 namespace UnityEngine.InputSystem
 {
     internal class JsonUtility
     {
-        public static T FromJson<T>(string json) => default(T);
-        public static string ToJson(object obj) => "";
-        public static string ToJson(object obj, bool prettyPrint) => "";
+        public static T FromJson<T>(string json) { ... }
+        public static string ToJson(object obj) { ... }
+        public static string ToJson(object obj, bool prettyPrint) { ... }
     }
 }
 ```
