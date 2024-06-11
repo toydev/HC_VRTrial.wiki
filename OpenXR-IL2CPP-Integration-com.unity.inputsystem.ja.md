@@ -318,7 +318,7 @@ JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書�
 
 Json.NET などマネージドコードで動くライブラリで置き換える必要がある。しかし、本当に必要なのかは検討が必要である（未検討、動かしてみて考える）。
 
-いったん以下のダミー実装を追加してコンパイルエラーを回避する。
+いったん以下のダミー実装を追加してコンパイルエラーを回避する。 → 実行時エラーにつながってしまったので実装の置き換えが必要である。
 
 ```
 namespace UnityEngine.InputSystem
