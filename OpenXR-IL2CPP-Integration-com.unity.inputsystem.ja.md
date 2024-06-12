@@ -373,3 +373,7 @@ static Xxx()
 - UnityEngine.InputSystem.UI.VirtualMouseInput
 - UnityEngine.InputSystem.XR.TrackedPoseDriver
 
+### 5.2. HideFromIl2Cpp 属性クラスの適用
+ClassInjector を適用したクラスの IL2CPP 相互運用不可メソッド／プロパティに [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp] 属性クラスを適用する。
+
+この作業をしないと ClassInjector 実行時にエラーが出るので、その実行時エラーをつぶす作業である。具体的にはメソッドの戻り値や引数の型／プロパティの型に純マネージドコードの型が含まれているもの全てに適用する。
