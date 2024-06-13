@@ -2,4 +2,5 @@
 - [Creating Custom Shaders](Creating-Custom-Shaders) -- [日本語](Creating-Custom-Shaders.ja)
 - OpenXR IL2CPP Integration -- [日本語](OpenXR-IL2CPP-Integration.ja)
   - com.unity.inputsystem -- [日本語](OpenXR-IL2CPP-Integration-com.unity.inputsystem.ja)
+  - com.unity.xr.core-utils -- [日本語](OpenXR-IL2CPP-Integration-com.unity.xr.core-utils.ja)
   - com.unity.xr.openxr -- [日本語](OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
