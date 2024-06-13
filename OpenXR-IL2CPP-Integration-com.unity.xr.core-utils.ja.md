@@ -17,3 +17,12 @@ INCLUDE_PHYSICS_MODULE;INCLUDE_UGUI;INCLUDE_INPUT_SYSTEM;NET_4_6
 |HelpURL|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
+
+### その他
+#### Pose 生成
+```
+// 変更前（コンパイルエラー）
+new Pose(position, rotation);
+// 変更後
+new Pose{ position = position, rotation = rotation };
+```
