@@ -16,5 +16,7 @@ com.unity.xr.interaction.toolkit@2.0.4 の必要性も感じたので対象範�
   - Runtime/UnitySubsystemsManifest.json
   - Runtime/windows/x64/UnityOpenXR.dll
   - RuntimeLoaders/windows/x64/openxr_loader.dll
+- [com.unity.xr.core-utils@2.0.0](OpenXR-IL2CPP-Integration-com.unity.xr.core-utils.ja)
+  - 必要？
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
   - 必要？
