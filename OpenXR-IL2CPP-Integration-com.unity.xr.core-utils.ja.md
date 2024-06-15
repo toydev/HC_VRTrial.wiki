@@ -28,6 +28,22 @@ k_TempComponentList.AddRange(componentList);
 foreach (var i in componentList) k_TempComponentList.Add(i);
 ```
 
+### 2.X. 個別対応
+#### StartCoroutine 関連
+BepInEx.Unity.IL2CPP.Utils.MonoBehaviourExtensions を適用する。
+
+具体的な対応は以下の通り。
+- using BepInEx.Unity.IL2CPP.Utils; を追加する。
+- StartCoroutine を this.StartCoroutine に変更し、MonoBehaviourExtensions.StartCoroutine を適用する。
+
+#### Debug.LogException 関連
+Debug.LogException の引数が System.Exception から Il2CppSystem.Exception に変わっているので、それによってコンパイルエラーを解決する。
+
+#### Resources.Load 関連
+型を明示する。
+
+----
+
 ### その他
 #### Pose 生成
 ```C#
