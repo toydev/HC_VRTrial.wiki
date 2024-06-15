@@ -31,4 +31,5 @@ com.unity.xr.interaction.toolkit@2.0.4 の必要性も感じたので対象範�
     - Runtime/windows/x64/UnityOpenXR.dll
     - RuntimeLoaders/windows/x64/openxr_loader.dll
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
-  - 必要？
+  - 取込対象
+    - Runtime 配下の *.cs（サブディレクトリ含む、AR, *.deprecated.cs は除く）
