@@ -8,15 +8,27 @@ com.unity.xr.interaction.toolkit@2.0.4 の必要性も感じたので対象範�
 
 ## 取り込みパッケージ
 - [com.unity.inputsystem@1.4.4](OpenXR-IL2CPP-Integration-com.unity.inputsystem.ja)
-  - InputSystem 配下の *.cs（サブディレクトリ含む、Editor, Plugins/PlayerInput, Devices/Remote は除く）
+  - 依存
+    - com.unity.xr.core-utils が前提としている。
+    - com.unity.xr.openxr が前提としている。
+    - com.unity.xr.interaction.toolkit が前提としている。
+  - 取込対象
+    - InputSystem 配下の *.cs（サブディレクトリ含む、Editor, Plugins/PlayerInput, Devices/Remote は除く）
 - com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
-  - Runtime 配下の *.cs
-- [com.unity.xr.openxr@1.5.3](OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
-  - Runtime 配下の *.cs
-  - Runtime/UnitySubsystemsManifest.json
-  - Runtime/windows/x64/UnityOpenXR.dll
-  - RuntimeLoaders/windows/x64/openxr_loader.dll
+  - 依存
+    - com.unity.xr.openxr が前提としている。
+  - 取込対象
+    - Runtime 配下の *.cs
 - [com.unity.xr.core-utils@2.0.0](OpenXR-IL2CPP-Integration-com.unity.xr.core-utils.ja)
-  - 必要？
+  - 依存
+    - com.unity.xr.interaction.toolkit が前提としている。
+  - 取込対象
+    - Runtime 配下の *.cs（サブディレクトリ含む）
+- [com.unity.xr.openxr@1.5.3](OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
+  - 取込対象
+    - Runtime 配下の *.cs
+    - Runtime/UnitySubsystemsManifest.json
+    - Runtime/windows/x64/UnityOpenXR.dll
+    - RuntimeLoaders/windows/x64/openxr_loader.dll
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
   - 必要？
