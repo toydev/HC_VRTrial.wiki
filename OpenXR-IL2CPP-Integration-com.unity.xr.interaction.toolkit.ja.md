@@ -1,0 +1,6 @@
+## 1. コンパイルシンボルの決定
+「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを以下の通りとした。
+
+```
+ENABLE_VR;ANIMATION_MODULE_PRESENT;INPUT_SYSTEM_1_1_OR_NEWER;PHYSICS2D_MODULE_PRESENT;UNITY_2020_1_OR_NEWER;UNITY_2021_1_OR_NEWER
+```
