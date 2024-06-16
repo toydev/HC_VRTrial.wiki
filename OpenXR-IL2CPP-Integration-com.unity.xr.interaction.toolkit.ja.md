@@ -22,6 +22,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |FormerlySerializedAs|コメントアウト|シリアライズ系|
 |Header|コメントアウト|UnityEditor 系|
 |HelpURL|コメントアウト|UnityEditor 系|
+|HideInInspector|コメントアウト|UnityEditor 系|
 |MovedFrom|コメントアウト|シリアライズ系|
 |PreferBinarySerialization|コメントアウト|シリアライズ系|
 |Preserve|コメントアウト|ビルド系|
