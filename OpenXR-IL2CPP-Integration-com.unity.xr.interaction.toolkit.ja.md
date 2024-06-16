@@ -20,6 +20,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |DefaultExecutionOrder|コメントアウト|影響あるかもだが…|
 |DisallowMultipleComponent|コメントアウト|表明系|
 |FormerlySerializedAs|コメントアウト|シリアライズ系|
+|Header|コメントアウト|UnityEditor 系|
 |HelpURL|コメントアウト|UnityEditor 系|
 |MovedFrom|コメントアウト|シリアライズ系|
 |PreferBinarySerialization|コメントアウト|シリアライズ系|
