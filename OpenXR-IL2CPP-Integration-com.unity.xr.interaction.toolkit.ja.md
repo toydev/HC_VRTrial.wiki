@@ -29,6 +29,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |Preserve|コメントアウト|ビルド系|
 |Range|コメントアウト|表明系|
 |RequireComponent|後述|動作に関連|
+|RuntimeInitializeOnLoadMethod|コメントアウト|動作に関連、しかし該当メソッドが全て空だった|
 |SelectionBase|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
