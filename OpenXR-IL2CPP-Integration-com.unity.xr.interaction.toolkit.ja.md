@@ -16,6 +16,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |属性クラス|対応|補足|
 |----|----|----|
 |AddComponentMenu|コメントアウト|UnityEditor 系|
+|BeforeRenderOrder|コメントアウト|影響あるかもだが…|
 |CreateAssetMenu|コメントアウト|UnityEditor 系|
 |DefaultExecutionOrder|コメントアウト|影響あるかもだが…|
 |DisallowMultipleComponent|コメントアウト|表明系|
