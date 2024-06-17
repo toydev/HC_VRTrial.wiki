@@ -27,5 +27,6 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |PreferBinarySerialization|コメントアウト|シリアライズ系|
 |Preserve|コメントアウト|ビルド系|
 |Range|コメントアウト|表明系|
+|SelectionBase|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
