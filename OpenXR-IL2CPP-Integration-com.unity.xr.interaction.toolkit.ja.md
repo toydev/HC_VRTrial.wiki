@@ -37,6 +37,9 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 #### 属性クラス: RequireComponent
 Awake で gameObject.AddComponent をする。
 
+### 2.2. ISerializationCallbackReceiver の対応
+関連コードをコメントアウトする。
+
 ### 2.X. その他
 #### Nullable を解除した。
 Nullable が有効であることを前提になったコードが１か所だけあり全体との整合性が取れないので以下の対応を行う。
