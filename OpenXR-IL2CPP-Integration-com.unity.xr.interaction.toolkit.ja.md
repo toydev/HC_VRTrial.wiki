@@ -51,8 +51,8 @@ InputDevices.TryGetFeatureValue で代替を実装して置き換える。
 Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
 
 ### 2.X. その他
-#### Nullable の解除
-Nullable が有効であることを前提になったコードが１か所だけあり全体との整合性が取れないので以下の対応を行う。
+#### RaycastResult の Nullable の解除
+RaycastResult が struct から class に変わっており、Nullable なコードがビルドエラーになっている。以下の対応を行う。
 - 型の ? を外す。
 - .HasValue を != null に変更する。
 - .Value を外す。
