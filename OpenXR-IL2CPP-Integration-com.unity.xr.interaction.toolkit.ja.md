@@ -41,21 +41,8 @@ Awake で gameObject.AddComponent をする。
 List や Queue などのパッケージを System.Collections.Generic を Il2CppSystem.Collections.Generic に変更する。
 関連してコンパイルエラーとなる箇所も必要に応じて解決する。
 
-### 2.3. InputDevice 関連
-InputDevice.TryGetFeatureValue を以下の通り再実装し置き換える。
-```
-namespace UnityEngine.XR
-{
-    public static class InputDeviceExtensions
-    {
-        public static bool TryGetFeatureValue(this InputDevice device, string featureName, out Vector2 result)
-        {
-            result = default;
-            return device.IsValidId() && InputDevices.TryGetFeatureValue_Vector2f(device.deviceId, featureName, out result);
-        }
-    }
-}
-```
+### 2.3. InputDevice.TryGetFeatureValue 関連
+InputDevices.TryGetFeatureValue で代替を実装して置き換える。
 
 ### 2.4. ISerializationCallbackReceiver の対応
 関連コードをコメントアウトする。
