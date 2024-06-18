@@ -44,8 +44,16 @@ Awake で gameObject.AddComponent をする。
 Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
 
 ### 2.X. その他
-#### Nullable を解除した。
+#### Nullable の解除
 Nullable が有効であることを前提になったコードが１か所だけあり全体との整合性が取れないので以下の対応を行う。
 - 型の ? を外す。
 - .HasValue を != null に変更する。
 - .Value を外す。
+
+#### PhysicsSceneExtensions に置き換え
+```C#
+変更前：
+scene.GetPhysicsScene()
+変更後：
+UnityEngine.PhysicsSceneExtensions.GetPhysicsScene(scene)
+```
