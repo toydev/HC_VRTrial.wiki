@@ -40,6 +40,9 @@ Awake で gameObject.AddComponent をする。
 ### 2.2. ISerializationCallbackReceiver の対応
 関連コードをコメントアウトする。
 
+### 2.3. アクセス修飾子の調整
+Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
+
 ### 2.X. その他
 #### Nullable を解除した。
 Nullable が有効であることを前提になったコードが１か所だけあり全体との整合性が取れないので以下の対応を行う。
