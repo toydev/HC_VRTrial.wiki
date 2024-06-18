@@ -63,3 +63,12 @@ scene.GetPhysicsScene2D()
 UnityEngine.PhysicsSceneExtensions.GetPhysicsScene(scene)
 UnityEngine.PhysicsSceneExtensions2D.GetPhysicsScene2D(scene)
 ```
+
+#### Plane コンストラクタの置き換え
+```C#
+変更前：
+var plane = new Plane(a, b, c);
+変更後：
+var plane = new Plane();
+plane.Set3Points(a, b, c);
+```
