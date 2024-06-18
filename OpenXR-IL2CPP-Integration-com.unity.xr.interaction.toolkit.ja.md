@@ -50,10 +50,12 @@ Nullable が有効であることを前提になったコードが１か所だ�
 - .HasValue を != null に変更する。
 - .Value を外す。
 
-#### PhysicsSceneExtensions に置き換え
+#### PhysicsSceneExtensions / PhysicsSceneExtensions2D に置き換え
 ```C#
 変更前：
 scene.GetPhysicsScene()
+scene.GetPhysicsScene2D()
 変更後：
 UnityEngine.PhysicsSceneExtensions.GetPhysicsScene(scene)
+UnityEngine.PhysicsSceneExtensions2D.GetPhysicsScene2D(scene)
 ```
