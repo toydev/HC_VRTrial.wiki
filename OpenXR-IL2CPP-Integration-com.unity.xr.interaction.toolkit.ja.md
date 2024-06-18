@@ -41,10 +41,26 @@ Awake で gameObject.AddComponent をする。
 List や Queue などのパッケージを System.Collections.Generic を Il2CppSystem.Collections.Generic に変更する。
 関連してコンパイルエラーとなる箇所も必要に応じて解決する。
 
-### 2.3. ISerializationCallbackReceiver の対応
+### 2.3. InputDevice 関連
+InputDevice.TryGetFeatureValue を以下の通り再実装し置き換える。
+```
+namespace UnityEngine.XR
+{
+    public static class InputDeviceExtensions
+    {
+        public static bool TryGetFeatureValue(this InputDevice device, string featureName, out Vector2 result)
+        {
+            result = default;
+            return device.IsValidId() && InputDevices.TryGetFeatureValue_Vector2f(device.deviceId, featureName, out result);
+        }
+    }
+}
+```
+
+### 2.4. ISerializationCallbackReceiver の対応
 関連コードをコメントアウトする。
 
-### 2.4. アクセス修飾子の調整
+### 2.5. アクセス修飾子の調整
 Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
 
 ### 2.X. その他
