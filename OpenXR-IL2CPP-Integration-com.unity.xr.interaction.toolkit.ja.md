@@ -41,7 +41,15 @@ Awake で gameObject.AddComponent をする。
 List や Queue などのパッケージを System.Collections.Generic を Il2CppSystem.Collections.Generic に変更する。
 関連してコンパイルエラーとなる箇所も必要に応じて解決する。
 
-### 2.3. InputDevice.TryGetFeatureValue 関連
+### 2.3. System.Type -> Il2CppSystem.Type 変換
+```
+変更前：
+typeof(xxx)
+変更後：
+Il2CppInterop.Runtime.Il2CppType.From(typeof(xxx))
+```
+
+### 2.4. InputDevice.TryGetFeatureValue 関連
 InputDevices.TryGetFeatureValue で代替を実装して置き換える。
 
 ### 2.4. ISerializationCallbackReceiver の対応
