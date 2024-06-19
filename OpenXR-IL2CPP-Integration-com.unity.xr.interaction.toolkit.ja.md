@@ -75,3 +75,11 @@ var plane = new Plane(a, b, c);
 var plane = new Plane();
 plane.Set3Points(a, b, c);
 ```
+
+#### Pose コンストラクタの置き換え
+```C#
+// 変更前（コンパイルエラー）
+new Pose(position, rotation);
+// 変更後
+new Pose{ position = position, rotation = rotation };
+```
