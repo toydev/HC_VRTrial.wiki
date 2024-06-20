@@ -32,4 +32,4 @@ IL2CPP 対応はビルドエラーの解決 → ランタイムエラーの解�
     - RuntimeLoaders/windows/x64/openxr_loader.dll
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
   - 取込対象
-    - Runtime 配下の *.cs（サブディレクトリ含む、AR, *.deprecated.cs は除く）
+    - Runtime 配下の *.cs（サブディレクトリ含む、AR は除く）
