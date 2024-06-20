@@ -1,7 +1,7 @@
 ## 概要
 ここは OpenXR の IL2CPP 対応を試行錯誤する過程で得た情報を整理していく場所です。
 
-com.unity.xr.interaction.toolkit@2.0.4 の必要性も感じたので対象範囲を拡大しようとしているところ。
+IL2CPP 対応はビルドエラーの解決 → ランタイムエラーの解決という順での作業になります。
 
 ## 前提
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
