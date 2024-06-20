@@ -16,7 +16,7 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |属性クラス|対応|補足|
 |----|----|----|
 |AddComponentMenu|コメントアウト|UnityEditor 系|
-|BeforeRenderOrder|コメントアウト|影響あるかもだが…|
+|BeforeRenderOrder|コメントアウト（※後述）|影響あるかもだが…|
 |CreateAssetMenu|コメントアウト|UnityEditor 系|
 |DefaultExecutionOrder|コメントアウト|影響あるかもだが…|
 |DisallowMultipleComponent|コメントアウト|表明系|
@@ -33,6 +33,10 @@ Il2CppInterop により変換された属性クラスは一般的な System.Attr
 |SelectionBase|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
+
+#### 属性クラス: BeforeRenderOrder
+XRInteractionManager と XRInteractionLineVisual の 2 つのクラスが関係する。
+もしも必要ならなら RenderPipelineManager.beginContextRendering イベントを仲介するクラスを作って制御する。
 
 #### 属性クラス: RequireComponent
 Awake で gameObject.AddComponent をする。
