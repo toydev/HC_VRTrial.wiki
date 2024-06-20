@@ -104,3 +104,5 @@ Physics.DefaultRaycastLayers
 -5
 ```
 
+#### Resources.Load 関連
+型を明示する。
