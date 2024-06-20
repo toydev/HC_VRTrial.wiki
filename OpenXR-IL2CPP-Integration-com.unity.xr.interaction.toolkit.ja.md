@@ -95,3 +95,12 @@ new Pose(position, rotation);
 // 変更後
 new Pose{ position = position, rotation = rotation };
 ```
+
+#### Physics.DefaultRaycastLayers の置き換え
+```C#
+// 変更前（コンパイルエラー）
+Physics.DefaultRaycastLayers
+// 変更後
+-5
+```
+
