@@ -14,7 +14,7 @@ IL2CPP 対応はビルドエラーの解決 → ランタイムエラーの解�
     - com.unity.xr.interaction.toolkit が前提としている。
   - 取込対象
     - InputSystem 配下の *.cs（サブディレクトリ含む、Editor, Plugins/PlayerInput, Devices/Remote は除く）
-- com.unity.xr.management@4.2.0（SteamVR 対応時に対応済みなのでそのまま使えると推測）
+- [com.unity.xr.management@4.2.0](OpenXR-IL2CPP-Integration-com.unity.xr.management)
   - 依存
     - com.unity.xr.openxr が前提としている。
   - 取込対象
