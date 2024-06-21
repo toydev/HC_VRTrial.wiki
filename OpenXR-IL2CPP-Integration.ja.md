@@ -11,7 +11,7 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 
 # 前提
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
-- [OpenXR Plugin 1.5.3])(https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.5/manual/index.html)
+- [OpenXR Plugin 1.5.3](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.5/manual/index.html)
 
 # 取り込みパッケージ
 - [com.unity.inputsystem@1.4.4](OpenXR-IL2CPP-Integration-com.unity.inputsystem.ja)
