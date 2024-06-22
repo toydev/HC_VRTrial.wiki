@@ -326,11 +326,6 @@ InputEvent 自体も struct であり、また、m_Event の利用は InputEvent
 
 元々の NativeInputEvent の定義を再実装して置き換えてみる。
 
-#### Unity.Collections.NativeArray<T> 関連
-Unity.Collections.NativeArray<T> が Il2CppInterop によって IDiposable を実装していないため using でコンパイルエラーが出る。
-
-using を解除し try ～ finally で自前で Dispose を実行する形に書き換える。
-
 ----
 
 ## 5. 実行時エラー対応
