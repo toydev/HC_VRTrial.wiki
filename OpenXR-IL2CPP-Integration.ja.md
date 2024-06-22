@@ -109,10 +109,11 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
 
+----
+
 ### 4.2.2. イベント対応
 #### Il2CppSystem.Ation 対応
-+= や -= でのメソッドのイベント登録や解除がビルドエラーになります。
-これは Il2CppInterop によって変換されたイベントが System.Action ではなく Il2CppSystem.Action を要求するためです。
+Il2CppInterop により変換されたイベントは System.Action ではなく Il2CppSystem.Action を要求するため += や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
 このビルドエラーを目印にイベントの対応を決めていきます。
 
 基本的な対応は以下の通りです。
@@ -129,3 +130,33 @@ Application.onBeforeRender を RenderPipelineManager.beginContextRendering に�
 変更に伴いメソッドには必要な引数を追加した上で Il2CppSystem.Ation 対応も実施の上、イベントの登録を置き換えます。
 
 これは正確には URP 対応です。
+
+----
+
+### 4.2.3. コレクション対応
+Il2CppInterop により変換されたメソッドの引数や戻り値のコレクションは System.Collections.Generic.Xxx ではなく Il2CppSystem.Collections.Generic.Xxx を要求するためビルドエラーになります。
+このビルドエラーを目印にコレクションの対応を決めていきます。
+
+基本的な対応は以下の通りです。
+
+- System.Collections.Generic.Xxx を Il2CppSystem.Collections.Generic.Xxx に変更する。
+- 関連するコードを必要に応じて修正する。
+
+必要に応じた修正の例は以下の通り。
+
+```C#
+//// List に対して IEnumeable を要求してくる場合
+// 変更前：
+m_MasterComponentStorage.AddRange(k_TempComponentList);
+// 変更後：
+// Il2CppSystem.Collections.Generic.List が元の System.Collections.Generic.List のインターフェイスを完全に再現していないため明示的なキャストが必要になる。
+// Il2CppSystem は IL2CPP の機能を仲介するラッパーであり、IL2CPP 側でインターフェイスの実装関係が成立しているので動作する。
+m_MasterComponentStorage.AddRange(k_TempComponentList.Cast<Il2CppSystem.Collections.Generic.IEnumerable<TFilterType>>());
+
+//// 配列に対して IEnumeable を要求してくる場合
+// 変更前：
+m_MasterComponentStorage.AddRange(currentEntry.HostedComponents);
+// 変更後：
+// foreach の Add に置き換えた。
+foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i);
+```
