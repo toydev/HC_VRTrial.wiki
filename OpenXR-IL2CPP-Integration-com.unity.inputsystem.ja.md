@@ -98,7 +98,9 @@ BroadcastMessage および SendMessage で送信するデータが UnityEngine.I
 ----
 
 ## 3. コンパイルシンボルの決定
-InputSystem/Plugins 配下のディレクトリ分析にてプラグインに関連したプリプロセッサの実装があることがわかった。その他、Unity でよくある Unity のバージョンに関連するプリプロセッサの実装がある。「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを以下の通りとした。
+InputSystem/Plugins 配下のディレクトリ分析にてプラグインに関連したプリプロセッサの実装があることがわかった。
+
+それを元に以下の通りとする。
 
 ```
 UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SYSTEM_ENABLE_XR;ENABLE_VR
@@ -106,28 +108,8 @@ UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SY
 
 ----
 
-## 4. ビルドエラー対応
-### 4.1. 属性クラスの対応
-IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
-
-一方で ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよい。
-
-Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せず使うとコンパイルエラーになるため、コンパイルエラーを目印に属性クラスの問題に対処していく。
-
-|属性クラス|対応|補足|
-|----|----|----|
-|AddComponentMenu|コメントアウト|UnityEditor 系|
-|ExecuteInEditMode|コメントアウト|UnityEditor 系|
-|FormerlySerializedAs|コメントアウト|シリアライズ系|
-|HideInInspector|コメントアウト|UnityEditor 系|
-|HelpURL|コメントアウト|UnityEditor 系|
-|Min|コメントアウト|表明系|
-|InputControl|後述|InputSystem の主要機能に関連|
-|Preserve|コメントアウト|ビルド系|
-|RuntimeInitializeOnLoadMethod|後述|動作に関連|
-|SerializeField|コメントアウト|シリアライズ系|
-|Tooltip|コメントアウト|UnityEditor 系|
-
+## 4. ビルドエラーの除去
+### 4.1. 属性クラス対応
 #### 属性クラス: InputControl
 com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
 
