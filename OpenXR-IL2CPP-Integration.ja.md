@@ -150,7 +150,7 @@ Il2CppInterop により変換されたメソッドの引数や戻り値のコレ
 m_MasterComponentStorage.AddRange(k_TempComponentList);
 // 変更後：
 // Il2CppSystem.Collections.Generic.List が元の System.Collections.Generic.List のインターフェイスを完全に再現していないため明示的なキャストが必要になる。
-// Il2CppSystem は IL2CPP の機能を仲介するラッパーであり、IL2CPP 側でインターフェイスの実装関係が成立しているので動作する。
+// Il2CppSystem は IL2CPP ネイティブコードの処理を仲介する単なるラッパーであり、IL2CPP ネイティブコード側でインターフェイスの実装関係が成立しているので動作する。
 m_MasterComponentStorage.AddRange(k_TempComponentList.Cast<Il2CppSystem.Collections.Generic.IEnumerable<TFilterType>>());
 
 //// 配列に対して IEnumeable を要求してくる場合
