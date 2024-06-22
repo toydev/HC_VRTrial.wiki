@@ -122,7 +122,7 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
   - このキャストは暗黙的型変換により専用のインスタンスを生成する。
 - += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
 
-フィールドを用意する理由は += と対となる -= を適切に処理するためです。
+フィールドを媒介する理由は += と対となる -= を適切に処理するためです。
 
 #### Application.onBeforeRender 対応
 Application.onBeforeRender を RenderPipelineManager.beginContextRendering に変更します。
