@@ -21,19 +21,8 @@ XRInteractionManager と XRInteractionLineVisual の 2 つのクラスが関係�
 #### 属性クラス: RequireComponent
 Awake で gameObject.AddComponent をする。
 
-### 2.2. System.Type -> Il2CppSystem.Type 変換
-```
-変更前：
-typeof(xxx)
-変更後：
-Il2CppInterop.Runtime.Il2CppType.From(typeof(xxx))
-```
-
 ### 2.3. InputDevice.TryGetFeatureValue 関連
 InputDevices.TryGetFeatureValue で代替を実装して置き換える。
-
-### 2.4. ISerializationCallbackReceiver の対応
-関連コードをコメントアウトする。
 
 ### 2.5. アクセス修飾子の調整
 Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
