@@ -294,11 +294,6 @@ public class DebugEx
 }
 ```
 
-#### ISerializationCallbackReceiver 関連
-Il2CppInterop によってインターフェイスから具象クラスに変わっているので、それによってコンパイルエラーが発生する。
-
-シリアライズ関連の実装は不要と判断し、ISerializationCallbackReceiver の実装をコメントアウトする。
-
 #### JsonUtility 関連
 JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。Json.NET で置き換える。実装すべきメソッドは以下の通り。
 
