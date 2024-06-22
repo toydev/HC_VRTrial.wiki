@@ -135,6 +135,7 @@ Application.onBeforeRender を RenderPipelineManager.beginContextRendering に�
 
 ### 4.2.3. コレクション対応
 Il2CppInterop により変換されたメソッドの引数や戻り値のコレクションは System.Collections.Generic.Xxx ではなく Il2CppSystem.Collections.Generic.Xxx を要求するためビルドエラーになります。
+また、配列については Il2CppSystem.
 このビルドエラーを目印にコレクションの対応を決めていきます。
 
 基本的な対応は以下の通りです。
@@ -145,7 +146,7 @@ Il2CppInterop により変換されたメソッドの引数や戻り値のコレ
 必要に応じた修正の例は以下の通り。
 
 ```C#
-//// List に対して IEnumeable を要求してくる場合
+//// Il2CppSystem.Collections.Generic.List に対して Il2CppSystem.Collections.Generic.IEnumeable を要求してくる場合
 // 変更前：
 m_MasterComponentStorage.AddRange(k_TempComponentList);
 // 変更後：
@@ -153,7 +154,7 @@ m_MasterComponentStorage.AddRange(k_TempComponentList);
 // Il2CppSystem は IL2CPP ネイティブコードの処理を仲介する単なるラッパーであり、IL2CPP ネイティブコード側でインターフェイスの実装関係が成立しているので動作する。
 m_MasterComponentStorage.AddRange(k_TempComponentList.Cast<Il2CppSystem.Collections.Generic.IEnumerable<TFilterType>>());
 
-//// 配列に対して IEnumeable を要求してくる場合
+//// 配列（System.Array）に対して Il2CppSystem.Collections.Generic.IEnumeable を要求してくる場合
 // 変更前：
 m_MasterComponentStorage.AddRange(currentEntry.HostedComponents);
 // 変更後：
