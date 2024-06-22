@@ -161,3 +161,24 @@ m_MasterComponentStorage.AddRange(currentEntry.HostedComponents);
 // foreach の Add に置き換えた。
 foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i);
 ```
+
+----
+
+### 4.2.4. StartCoroutine 対応
+Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collections.IEnumerator ではなく Il2CppSystem.Collections.IEnumerator を要求するためビルドエラーになります。
+このビルドエラーを目印に StartCoroutine 対応を行います。
+
+具体的な対応は以下の通りです。
+
+- using BepInEx.Unity.IL2CPP.Utils; を追加する。
+- StartCoroutine を this.StartCoroutine に変更し、MonoBehaviourExtensions.StartCoroutine を適用する。
+
+----
+
+...
+
+----
+
+## 4.3. ランタイムエラーの除去
+
+...
