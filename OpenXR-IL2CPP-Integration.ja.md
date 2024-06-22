@@ -72,6 +72,35 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
 
 ## 4.2. ビルドエラーの除去
+### 4.2.1. 属性クラス対応
+Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せず使うとコンパイルエラーになるため、コンパイルエラーを目印に属性クラスの対応を決めていく。
+
+IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、現状 Il2CppInterop でそれを設定する方法についての知識を持ち合わせていない。
+
+ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよい。
+ほとんどの対応はコメントアウトとなるが、動作に関連する属性クラスは個別対応が必要になることがある。
+
+ここでは共通的にコメントアウトしてよい属性クラスをまとめる。
+
+|属性クラス|対応|補足|
+|----|----|----|
+|AddComponentMenu|コメントアウト|UnityEditor 系|
+|AOT.MonoPInvokeCallback|コメントアウト|ビルド系|
+|CreateAssetMenu|コメントアウト|UnityEditor 系|
+|DisallowMultipleComponent|コメントアウト|表明系|
+|ExecuteInEditMode|コメントアウト|UnityEditor 系|
+|FormerlySerializedAs|コメントアウト|シリアライズ系|
+|Header|コメントアウト|UnityEditor 系|
+|HelpURL|コメントアウト|UnityEditor 系|
+|HideInInspector|コメントアウト|UnityEditor 系|
+|Min|コメントアウト|表明系|
+|MovedFrom|コメントアウト|シリアライズ系|
+|PreferBinarySerialization|コメントアウト|シリアライズ系|
+|Preserve|コメントアウト|ビルド系|
+|Range|コメントアウト|表明系|
+|SelectionBase|コメントアウト|UnityEditor 系|
+|SerializeField|コメントアウト|シリアライズ系|
+|Tooltip|コメントアウト|UnityEditor 系|
 
 ## 4.3. 個別対応
 - [com.unity.inputsystem@1.4.4](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html)
