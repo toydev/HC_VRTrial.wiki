@@ -21,11 +21,7 @@ XRInteractionManager と XRInteractionLineVisual の 2 つのクラスが関係�
 #### 属性クラス: RequireComponent
 Awake で gameObject.AddComponent をする。
 
-### 2.2. コレクションの対応
-List や Queue などのパッケージを System.Collections.Generic を Il2CppSystem.Collections.Generic に変更する。
-関連してコンパイルエラーとなる箇所も必要に応じて解決する。
-
-### 2.3. System.Type -> Il2CppSystem.Type 変換
+### 2.2. System.Type -> Il2CppSystem.Type 変換
 ```
 変更前：
 typeof(xxx)
@@ -33,13 +29,13 @@ typeof(xxx)
 Il2CppInterop.Runtime.Il2CppType.From(typeof(xxx))
 ```
 
-### 2.4. InputDevice.TryGetFeatureValue 関連
+### 2.3. InputDevice.TryGetFeatureValue 関連
 InputDevices.TryGetFeatureValue で代替を実装して置き換える。
 
-### 2.5. ISerializationCallbackReceiver の対応
+### 2.4. ISerializationCallbackReceiver の対応
 関連コードをコメントアウトする。
 
-### 2.6. アクセス修飾子の調整
+### 2.5. アクセス修飾子の調整
 Il2CppInterop によって復元された UnityEngine 系クラスの可視性がオリジナルと変わっていることにより子クラスの再実装メソッドでアクセス修飾子エラーが発生するのでアクセス修飾子を調整する。
 
 ### 2.X. その他
