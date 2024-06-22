@@ -19,11 +19,15 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 いずれも試行錯誤が必要な作業であり、手戻りは頻繁に発生します。
 この wiki は試行錯誤の現時点での結果をまとめています。
 
+様々な要因によって本内容を他のゲームに適用する場合はそのまま適用できない場合があります。例えば IL2CPP の Stripping や使用しているレンダリングパイプラインの影響などを受けて対応が変わる部分が出てきます。
+
 ----
 
 # 2. 前提
 - [Unity 2021.3.14f1](https://unity.com/ja/releases/editor/whats-new/2021.3.14)
 - [OpenXR Plugin 1.5.3](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.5/manual/index.html)
+
+----
 
 # 3. 取り込みパッケージ
 - [com.unity.inputsystem@1.4.4](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html)
@@ -54,6 +58,8 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
   - 取込対象
     - Unity プロジェクトルート/Library/PackageCache/com.unity.xr.interaction.toolkit@2.0.4/Runtime 配下の *.cs（サブディレクトリ含む、AR は除く）
 
+----
+
 # 4. 適合作業
 ## 4.1. コンパイルシンボルの決定
 「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを決定します。
@@ -63,17 +69,11 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 - UNITY_EDITOR は不要である。
 - Unity のバージョンに関するものは「Unity 2021.3.14f1」のプロジェクトであることを基準に要否を決定する。
 
-細かくはパッケージ毎に分析の上で決定する必要があります。
-
-- [com.unity.inputsystem@1.4.4](OpenXR-IL2CPP-Integration-com.unity.inputsystem)
-- [com.unity.xr.management@4.2.0](OpenXR-IL2CPP-Integration-com.unity.xr.management)
-- [com.unity.xr.core-utils@2.0.0](OpenXR-IL2CPP-Integration-com.unity.xr.core-utils.ja)
-- [com.unity.xr.openxr@1.5.3](OpenXR-IL2CPP-Integration-com.unity.xr.openxr.ja)
-- [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
+詳細はパッケージ毎に分析の上で決定する必要があります。
 
 ## 4.2. ビルドエラーの除去
 ### 4.2.1. 属性クラス対応
-Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せず使うとコンパイルエラーになるため、コンパイルエラーを目印に属性クラスの対応を決めていく。
+Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになる。このビルドエラーを目印に属性クラスの対応を決めていく。
 
 IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、現状 Il2CppInterop でそれを設定する方法についての知識を持ち合わせていない。
 
@@ -101,6 +101,25 @@ IL2CPP のネイティブコード上ではマネージドコードに設定し�
 |SelectionBase|コメントアウト|UnityEditor 系|
 |SerializeField|コメントアウト|シリアライズ系|
 |Tooltip|コメントアウト|UnityEditor 系|
+
+### 4.2.2. イベント対応
+#### Il2CppSystem.Ation 対応
++= や -= でのメソッドのイベント登録や解除がビルドエラーになる。これは Il2CppInterop によって変換されたイベントが System.Action ではなく Il2CppSystem.Action を要求するためである。このビルドエラーを目印にイベントの対応を決めていく。
+
+基本的な対応は以下の通り。
+
+- Il2CppSystem.Action<引数> のフィールドを用意する。
+- Awake などで Il2CppSystem.Action<引数> フィールドにイベント用のメソッドをキャストして代入する。
+- += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
+
+#### Application.onBeforeRender 対応
+Application.onBeforeRender を RenderPipelineManager.beginContextRendering に変更する。
+
+変更に伴いメソッドには必要な引数を追加した上で Il2CppSystem.Ation 対応も実施の上、イベントの登録を置き換える。
+
+これは正確には URP 対応である。
+
+----
 
 ## 4.3. 個別対応
 - [com.unity.inputsystem@1.4.4](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html)
