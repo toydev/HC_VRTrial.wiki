@@ -266,9 +266,6 @@ namespace UnityEngine.InputSystem.LowLevel
 }
 ```
 
-#### その他
-NativeInputSystem 周りに他にもいくつかイベント周りでコンパイルエラーが発生するが、ちょっとがんばればなんとかなる。
-
 ----
 
 ### 4.3. 個別対応
