@@ -187,6 +187,20 @@ Il2CppInterop により変換されたクラスは Dispose メソッドの実体
 
 ----
 
+### 4.2.6. ISerializationCallbackReceiver 対応
+Il2CppInterop によって UnityEngine.ISerializationCallbackReceiver がインターフェイスから具象クラスに変わっており、多重継承でビルドエラーになります。
+このビルドエラーを目印に対応を行います。
+
+UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。具体的な対応は以下の通りです。
+
+- 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
+- UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
+
+----
+
+...
+
+
 ## 4.3. ランタイムエラーの除去
 
 ...
