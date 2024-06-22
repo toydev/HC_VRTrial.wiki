@@ -6,10 +6,7 @@ INCLUDE_PHYSICS_MODULE;INCLUDE_UGUI;INCLUDE_INPUT_SYSTEM;NET_4_6
 ```
 
 ## 2. ビルドエラーの除去
-### 2.1. 属性クラス対応
-コメントアウトのみ。
-
-### 2.2. コレクションの対応
+### 2.1. コレクションの対応
 List や Queue などのパッケージを System.Collections.Generic を Il2CppSystem.Collections.Generic に変更する。
 関連してコンパイルエラーとなる箇所も必要に応じて解決する。例えば以下のような変更も含む。
 ```C#
