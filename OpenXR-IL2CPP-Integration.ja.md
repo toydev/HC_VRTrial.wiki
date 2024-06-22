@@ -121,6 +121,8 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 - Awake などで Il2CppSystem.Action<引数> フィールドにイベント用のメソッドをキャストして代入する。
 - += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
 
+フィールドを用意する理由は += と対となる -= を適切に処理するためです。
+
 #### Application.onBeforeRender 対応
 Application.onBeforeRender を RenderPipelineManager.beginContextRendering に変更します。
 変更に伴いメソッドには必要な引数を追加した上で Il2CppSystem.Ation 対応も実施の上、イベントの登録を置き換えます。
