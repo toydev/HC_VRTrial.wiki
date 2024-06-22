@@ -81,7 +81,8 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 
 ## 4.2. ビルドエラーの除去
 ### 4.2.1. 属性クラス対応
-Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになります。このビルドエラーを目印に属性クラスの対応を決めていきます。
+Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになります。
+このビルドエラーを目印に対応を行います。
 
 IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されません。
 IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、現状 Il2CppInterop でそれを設定する方法についての知識を持ち合わせていません。その前提で対応を考えます。
@@ -114,7 +115,7 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 ### 4.2.2. イベント対応
 #### Il2CppSystem.Ation 対応
 Il2CppInterop により変換されたイベントは System.Action ではなく Il2CppSystem.Action を要求するため += や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
-このビルドエラーを目印にイベントの対応を決めていきます。
+このビルドエラーを目印に対応を行います。
 
 基本的な対応は以下の通りです。
 
@@ -136,7 +137,7 @@ Application.onBeforeRender を RenderPipelineManager.beginContextRendering に�
 ### 4.2.3. コレクション対応
 Il2CppInterop により変換されたメソッドの引数や戻り値のコレクションは System.Collections.Generic.Xxx ではなく Il2CppSystem.Collections.Generic.Xxx を要求するためビルドエラーになります。
 また、配列については Il2CppSystem.
-このビルドエラーを目印にコレクションの対応を決めていきます。
+このビルドエラーを目印に対応を行います。
 
 基本的な対応は以下の通りです。
 
@@ -166,7 +167,7 @@ foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i)
 
 ### 4.2.4. StartCoroutine 対応
 Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collections.IEnumerator ではなく Il2CppSystem.Collections.IEnumerator を要求するためビルドエラーになります。
-このビルドエラーを目印に StartCoroutine 対応を行います。
+このビルドエラーを目印に対応を行います。
 
 具体的な対応は以下の通りです。
 
@@ -175,7 +176,14 @@ Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collection
 
 ----
 
-...
+### 4.2.5. System.IDisposable 対応
+Il2CppInterop により変換されたクラスは Dispose メソッドの実体を持っていたとしても System.IDisposable を実装しておらず using 構文でビルドエラーになります。
+このビルドエラーを目印に対応を行います。
+
+具体的な対応は以下の通りです。
+
+- IDisposable をラップする System.DisposableExtensions を実装する。
+- System.DisposableExtensions でラップして using を使えるようにする。
 
 ----
 
