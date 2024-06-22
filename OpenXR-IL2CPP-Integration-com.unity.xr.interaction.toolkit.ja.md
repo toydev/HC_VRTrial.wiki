@@ -1,38 +1,18 @@
 ## 1. コンパイルシンボルの決定
-「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを以下の通りとした。
+以下の通りとした。
 
 ```
 ENABLE_VR;ANIMATION_MODULE_PRESENT;INPUT_SYSTEM_1_1_OR_NEWER;PHYSICS2D_MODULE_PRESENT;UNITY_2020_1_OR_NEWER;UNITY_2021_1_OR_NEWER
 ```
 
-## 2. ビルドエラー対応
-### 2.1. 属性クラスの対応
-IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されない。IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、私は BepInEx でそれを設定する方法についての知識を持ち合わせていない。
-
-一方で ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよい。
-
-Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せず使うとコンパイルエラーになるため、コンパイルエラーを目印に属性クラスの問題に対処していく。
-
+## 2. ビルドエラーの除去
+### 2.1. 属性クラス対応
 |属性クラス|対応|補足|
 |----|----|----|
-|AddComponentMenu|コメントアウト|UnityEditor 系|
-|BeforeRenderOrder|コメントアウト（※後述）|影響あるかもだが…|
-|CreateAssetMenu|コメントアウト|UnityEditor 系|
+|BeforeRenderOrder|コメントアウト|影響あるかもだが…|
 |DefaultExecutionOrder|コメントアウト|影響あるかもだが…|
-|DisallowMultipleComponent|コメントアウト|表明系|
-|FormerlySerializedAs|コメントアウト|シリアライズ系|
-|Header|コメントアウト|UnityEditor 系|
-|HelpURL|コメントアウト|UnityEditor 系|
-|HideInInspector|コメントアウト|UnityEditor 系|
-|MovedFrom|コメントアウト|シリアライズ系|
-|PreferBinarySerialization|コメントアウト|シリアライズ系|
-|Preserve|コメントアウト|ビルド系|
-|Range|コメントアウト|表明系|
 |RequireComponent|後述|動作に関連|
 |RuntimeInitializeOnLoadMethod|コメントアウト|動作に関連、しかし該当メソッドが全て空だった|
-|SelectionBase|コメントアウト|UnityEditor 系|
-|SerializeField|コメントアウト|シリアライズ系|
-|Tooltip|コメントアウト|UnityEditor 系|
 
 #### 属性クラス: BeforeRenderOrder
 XRInteractionManager と XRInteractionLineVisual の 2 つのクラスが関係する。
