@@ -79,6 +79,8 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 
 詳細はパッケージ毎に分析の上で決定する必要があります。
 
+----
+
 ## 4.2. ビルドエラーの除去
 ### 4.2.1. 属性クラス対応
 Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになります。
@@ -195,6 +197,19 @@ UnityEngine.ISerializationCallbackReceiver はシリアライズに関係する�
 
 - 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
 - UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
+
+----
+
+### 4.2.7. Il2CppSystem.Type 対応
+Il2CppInterop によってメソッドの仮引数の System.Type が Il2CppSystem.Type に変わっており typeof による実引数がビルドエラーになります。代表例は GameObject コンストラクタです。
+このビルドエラーを目印に対応を行います。
+
+```C#
+変更前：
+var interactionManagerGO = new GameObject("XR Interaction Manager", typeof(XRInteractionManager));
+変更後：
+var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppInterop.Runtime.Il2CppType.From(typeof(XRInteractionManager)));
+```
 
 ----
 
