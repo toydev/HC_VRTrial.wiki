@@ -283,9 +283,40 @@ BaseInstance = Resources.Load<T>(path);
 
 ----
 
+#### UnityEngine.SubsystemsModule.ISubsystem インターフェイス
+IL2CPP でジェネリクスを扱うのは難しいので XRDisplaySubsystem / XRInputSubsystem を全般的にIntegratedSubsystem として扱い、識別が必要な場合は追加した以下の定数を使って識別する形で全体的に書き換える方針としました。
+
+```
+    public partial class OpenXRLoaderBase : XRLoaderHelper
+    {
+        public const string OPEN_XR_DISPLAY = "OpenXR Display";
+        public const string OPEN_XR_INPUT = "OpenXR Input";
+```
+
+また、IntegratedSubsystem には Stripping により消失し、かつ Il2CppInterop による復元がうまくいっていないメソッドがいくつか存在するので手動で代替を実装し置き換えるなどして補います。
+
+----
+
+
 ...
 
 
 ## 4.3. ランタイムエラーの除去
+### 4.3.1. ClassInjector の適用
+IL2CPP にライフサイクルメソッドを認識させるため MonoBehaviour / ScriptableObject クラスに以下の静的コンストラクタを追加します。
+```
+static Xxx()
+{
+    Il2CppInterop.Runtime.Injection.ClassInjector.RegisterTypeInIl2Cpp<Xxx>();
+}
+```
+
+----
+
+### 4.3.2. HideFromIl2Cpp 属性クラスの適用
+ClassInjector を適用したクラスの IL2CPP 相互運用不可メソッド／プロパティに [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp] 属性クラスを適用します。
+
+この作業をしないと ClassInjector 実行時にエラーが出るので、その実行時エラーをつぶす作業です。
+具体的にはメソッドの戻り値や引数の型／プロパティの型に純マネージドコードの型が含まれているもの全てに適用する必要があります。
 
 ...
