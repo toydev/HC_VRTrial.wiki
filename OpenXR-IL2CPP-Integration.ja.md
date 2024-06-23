@@ -252,6 +252,23 @@ UnityEngine.ISerializationCallbackReceiver はシリアライズに関係する�
 
 ----
 
+#### Plane コンストラクタ（Stripping）
+```C#
+変更前：
+var plane = new Plane(a, b, c);
+変更後：
+var plane = new Plane();
+plane.Set3Points(a, b, c);
+```
+
+#### Pose コンストラクタ（Stripping）
+```C#
+// 変更前（コンパイルエラー）
+new Pose(position, rotation);
+// 変更後
+new Pose{ position = position, rotation = rotation };
+```
+
 ...
 
 
