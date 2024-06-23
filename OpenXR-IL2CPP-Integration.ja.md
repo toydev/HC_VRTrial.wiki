@@ -200,7 +200,7 @@ UnityEngine.MonoBehaviour.StartCoroutine については要求する引数の型
 
 ----
 
-#### System.Exception
+#### System.Exception クラス
 Debug.LogException が要求する型が変化するためビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
@@ -225,11 +225,23 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 
 ----
 
-### 4.2.6. ISerializationCallbackReceiver 対応
-Il2CppInterop によって UnityEngine.ISerializationCallbackReceiver がインターフェイスから具象クラスに変わっており、多重継承でビルドエラーになります。
+### 4.2.2. 各種 UnityEngine 型変化への対応
+基本型と同じく各種 `UnityEngine` 型の扱いにも変化があります。
+
+例えば以下のような変化です。
+
+- インターフェイスや構造体がクラスに変わっている。
+- インターフェイスの実装関係がなくなっている。
+- メソッドの可視性が `protected` から `public` に変わっている。
+
+これらにより様々なビルドエラーが発生します。それぞれの事情に即した対応が必要となります。
+
+#### UnityEngine.ISerializationCallbackReceiver インターフェイス
+インターフェイスからクラスに変わっており、多重継承でビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
-UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。具体的な対応は以下の通りです。
+UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。
+具体的な対応は以下の通りです。
 
 - 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
 - UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
