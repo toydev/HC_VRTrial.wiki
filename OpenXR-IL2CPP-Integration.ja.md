@@ -82,7 +82,8 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
 
 ## 4.2. ビルドエラーの除去
 ### 4.2.1. 基本型変化への対応
-`Il2CppInterop` によって提供される `Unity` 機能へのインターフェイスには様々な基本型（`System.*` のクラス／インターフェイス群）の扱いの変化があります。
+`Il2CppInterop` によって提供される `Unity` 機能へのインターフェイスには様々な基本型（`System.*` のクラス／インターフェイス群）の扱いに変化があります。
+
 例えば以下のような変化です。
 
 - `System.*` のクラス／インターフェイスが `Il2CppSystem.*` のクラスに置き換わっている。
@@ -100,7 +101,7 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
 ----
 
 #### System.Action クラス
-Il2CppInterop により変換されたイベントは System.Action ではなく Il2CppSystem.Action を要求するため += や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
++= や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 基本的な対応は以下の通りです。
@@ -112,20 +113,23 @@ Il2CppInterop により変換されたイベントは System.Action ではなく
 
 フィールドを媒介する理由は += と対となる -= を適切に処理するためです。
 
-また、Application.onBeforeRender については特別な対応として RenderPipelineManager.beginContextRendering に変更します。
-変更に伴いメソッドには必要な引数を追加した上でイベント登録や解除処理を書き直します。これは正確には URP 対応です。
+また、Application.onBeforeRender については上記に加えて特別な対応として RenderPipelineManager.beginContextRendering への変更も合わせて行います。
+これは正確には URP 対応であり、レンダリングパイプラインの影響に対する対応です。
 
 ----
 
 #### System.Attribute クラス
-Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになります。
+Il2CppSystem.Attribute の派生となったクラスは属性クラスとして機能せずビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
-IL2CPP のネイティブコード上ではマネージドコードに設定した属性クラスは処理されません。
-IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像しているが、現状 Il2CppInterop でそれを設定する方法についての知識を持ち合わせていません。その前提で対応を考えます。
+IL2CPP 上ではマネージドコードに設定した属性クラスは処理されません。
+IL2CPP 上メタデータとして属性クラスに相当する情報があるのではと想像していますが、現状 Il2CppInterop でそれを設定する方法についての知識を持ち合わせていません。その前提で対応を考えます。
 
-ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよいです。
-ほとんどの対応はコメントアウトとなりますが、動作に関連する属性クラスは個別対応が必要になることがあります。それらは各パッケージのそれぞれのコンテキストに置いて判断が必要になります。
+ビルド／UnityEditor／シリアライズ／表明などに関連する属性クラスは MOD の文脈においては不要なのでコメントアウトしてよいと判断します。
+ほとんどの対応はコメントアウトとなりますが、動作に関連する属性クラスは個別対応が必要になることがあります。
+それらは各パッケージのそれぞれのコンテキストに置いて判断が必要になります。
+
+以下はコメントアウトしてよいと判断した属性クラス群です。
 
 |属性クラス|対応|補足|
 |----|----|----|
@@ -150,13 +154,12 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 ----
 
 #### System.Collections.* クラス
-Il2CppInterop により変換されたメソッドの引数や戻り値のコレクションは System.Collections.Generic.Xxx ではなく Il2CppSystem.Collections.Generic.Xxx を要求するためビルドエラーになります。
-また、配列については Il2CppSystem.
+メソッドの引数や戻り値が要求するコレクションの型が変化するためビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 基本的な対応は以下の通りです。
 
-- System.Collections.Generic.Xxx を Il2CppSystem.Collections.Generic.Xxx に変更する。
+- 使っている System.Collections.Generic.Xxx クラスを Il2CppSystem.Collections.Generic.Xxx クラスに変更する。
 - 関連するコードを必要に応じて修正する。
 
 必要に応じた修正の例は以下の通り。
@@ -178,13 +181,8 @@ m_MasterComponentStorage.AddRange(currentEntry.HostedComponents);
 foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i);
 ```
 
-----
-
-#### StartCoroutine 対応
-Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collections.IEnumerator ではなく Il2CppSystem.Collections.IEnumerator を要求するためビルドエラーになります。
-このビルドエラーを目印に対応を行います。
-
-具体的な対応は以下の通りです。
+UnityEngine.MonoBehaviour.StartCoroutine については要求する引数の型が Il2CppSystem.Collections.IEnumerator となり通常の書き方ではビルドエラーになります。
+これについては用意された専用の方法使います。具体的な対応は以下の通りです。
 
 - using BepInEx.Unity.IL2CPP.Utils; を追加する。
 - StartCoroutine を this.StartCoroutine に変更し、MonoBehaviourExtensions.StartCoroutine を適用する。
@@ -192,7 +190,7 @@ Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collection
 ----
 
 #### System.IDisposable インターフェイス
-Il2CppInterop により変換されたクラスは Dispose メソッドの実体を持っていたとしても System.IDisposable を実装しておらず using 構文でビルドエラーになります。
+各種クラスが `System.IDisposable` インターフェイスを実装していないことから using 構文でビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 具体的な対応は以下の通りです。
@@ -203,7 +201,7 @@ Il2CppInterop により変換されたクラスは Dispose メソッドの実体
 ----
 
 #### System.Exception
-Il2CppInterop によってメソッドの仮引数の System.Exception が Il2CppSystem.Exception に変わっており Debug.LogException がビルドエラーになります。
+Debug.LogException が要求する型が変化するためビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 具体的な対応は以下の通りです。
@@ -214,7 +212,8 @@ Il2CppInterop によってメソッドの仮引数の System.Exception が Il2Cp
 ----
 
 #### System.Type クラス
-Il2CppInterop によってメソッドの仮引数の System.Type が Il2CppSystem.Type に変わっており typeof による実引数がビルドエラーになります。代表例は GameObject コンストラクタです。
+typeof による引数の受け渡し箇所がビルドエラーになります。
+代表例は GameObject コンストラクタです。
 このビルドエラーを目印に対応を行います。
 
 ```C#
