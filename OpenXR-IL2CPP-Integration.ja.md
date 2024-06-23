@@ -82,7 +82,26 @@ BepInEx on IL2CPP の場合、マネージコードから Unity 機能へのア�
 ----
 
 ## 4.2. ビルドエラーの除去
-### 4.2.1. 属性クラス対応
+### 4.2.1. 基本型変化への対応
+#### System.Action クラス
+Il2CppInterop により変換されたイベントは System.Action ではなく Il2CppSystem.Action を要求するため += や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
+このビルドエラーを目印に対応を行います。
+
+基本的な対応は以下の通りです。
+
+- Il2CppSystem.Action<引数> のフィールドを用意する。
+- Awake などで Il2CppSystem.Action<引数> フィールドにイベント用のメソッドをキャストして代入する。
+  - このキャストは暗黙的型変換により専用のインスタンスを生成する。
+- += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
+
+フィールドを媒介する理由は += と対となる -= を適切に処理するためです。
+
+また、Application.onBeforeRender については特別な対応として RenderPipelineManager.beginContextRendering に変更します。
+変更に伴いメソッドには必要な引数を追加した上でイベント登録や解除処理を書き直します。これは正確には URP 対応です。
+
+----
+
+#### System.Attribute クラス
 Il2CppInterop により変換された属性クラスは一般的な System.Attribute の派生から Il2CppSystem.Attribute の派生となり属性クラスとして機能せずビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
@@ -114,29 +133,7 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 
 ----
 
-### 4.2.2. イベント対応
-#### Il2CppSystem.Ation 対応
-Il2CppInterop により変換されたイベントは System.Action ではなく Il2CppSystem.Action を要求するため += や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
-このビルドエラーを目印に対応を行います。
-
-基本的な対応は以下の通りです。
-
-- Il2CppSystem.Action<引数> のフィールドを用意する。
-- Awake などで Il2CppSystem.Action<引数> フィールドにイベント用のメソッドをキャストして代入する。
-  - このキャストは暗黙的型変換により専用のインスタンスを生成する。
-- += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
-
-フィールドを媒介する理由は += と対となる -= を適切に処理するためです。
-
-#### Application.onBeforeRender 対応
-Application.onBeforeRender を RenderPipelineManager.beginContextRendering に変更します。
-変更に伴いメソッドには必要な引数を追加した上で Il2CppSystem.Ation 対応も実施の上、イベントの登録を置き換えます。
-
-これは正確には URP 対応です。
-
-----
-
-### 4.2.3. コレクション対応
+#### System.Collections.* クラス
 Il2CppInterop により変換されたメソッドの引数や戻り値のコレクションは System.Collections.Generic.Xxx ではなく Il2CppSystem.Collections.Generic.Xxx を要求するためビルドエラーになります。
 また、配列については Il2CppSystem.
 このビルドエラーを目印に対応を行います。
@@ -167,7 +164,7 @@ foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i)
 
 ----
 
-### 4.2.4. StartCoroutine 対応
+#### StartCoroutine 対応
 Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collections.IEnumerator ではなく Il2CppSystem.Collections.IEnumerator を要求するためビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
@@ -178,7 +175,7 @@ Il2CppInterop の UnityEngine.MonoBehaviour.StartCoroutine は System.Collection
 
 ----
 
-### 4.2.5. System.IDisposable 対応
+#### System.IDisposable インターフェイス
 Il2CppInterop により変換されたクラスは Dispose メソッドの実体を持っていたとしても System.IDisposable を実装しておらず using 構文でビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
@@ -189,18 +186,18 @@ Il2CppInterop により変換されたクラスは Dispose メソッドの実体
 
 ----
 
-### 4.2.6. ISerializationCallbackReceiver 対応
-Il2CppInterop によって UnityEngine.ISerializationCallbackReceiver がインターフェイスから具象クラスに変わっており、多重継承でビルドエラーになります。
+#### System.Exception
+Il2CppInterop によってメソッドの仮引数の System.Exception が Il2CppSystem.Exception に変わっており Debug.LogException がビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
-UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。具体的な対応は以下の通りです。
+具体的な対応は以下の通りです。
 
-- 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
-- UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
+- UnityEngine.DebugExtensions を実装する。
+- ビルドエラーの該当箇所を UnityEngine.DebugExtensions で置き換える。
 
 ----
 
-### 4.2.7. Il2CppSystem.Type 対応
+#### System.Type クラス
 Il2CppInterop によってメソッドの仮引数の System.Type が Il2CppSystem.Type に変わっており typeof による実引数がビルドエラーになります。代表例は GameObject コンストラクタです。
 このビルドエラーを目印に対応を行います。
 
@@ -213,14 +210,14 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 
 ----
 
-### 4.2.8. Il2CppSystem.Exception 対応
-Il2CppInterop によってメソッドの仮引数の System.Exception が Il2CppSystem.Exception に変わっており Debug.LogException がビルドエラーになります。
+### 4.2.6. ISerializationCallbackReceiver 対応
+Il2CppInterop によって UnityEngine.ISerializationCallbackReceiver がインターフェイスから具象クラスに変わっており、多重継承でビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
-具体的な対応は以下の通りです。
+UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。具体的な対応は以下の通りです。
 
-- UnityEngine.DebugExtensions を実装する。
-- ビルドエラーの該当箇所を UnityEngine.DebugExtensions で置き換える。
+- 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
+- UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
 
 ----
 
