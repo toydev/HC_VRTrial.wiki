@@ -31,31 +31,31 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
 # 3. 取り込みパッケージ
 - [com.unity.inputsystem@1.4.4](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.4/manual/index.html)
   - 依存
-    - com.unity.xr.core-utils が前提としている。
-    - com.unity.xr.openxr が前提としている。
-    - com.unity.xr.interaction.toolkit が前提としている。
+    - `com.unity.xr.core-utils` が前提としている。
+    - `com.unity.xr.openxr` が前提としている。
+    - `com.unity.xr.interaction.toolkit` が前提としている。
   - 取込対象
-    - Unity プロジェクトルート/Library/PackageCache/com.unity.inputsystem@1.4.4/InputSystem 配下の *.cs（サブディレクトリ含む、Editor, Plugins/PlayerInput, Devices/Remote は除く）
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.inputsystem@1.4.4/InputSystem` 配下の `*.cs`（サブディレクトリ含む、`Editor`, `Plugins/PlayerInput`, `Devices/Remote` は除く）
 - [com.unity.xr.management@4.2.0](https://docs.unity3d.com/ja/2021.3/Manual/com.unity.xr.management.html)
   - 依存
-    - com.unity.xr.openxr が前提としている。
+    - `com.unity.xr.openxr` が前提としている。
   - 取込対象
-    - Unity プロジェクトルート/Library/PackageCache/com.unity.xr.management@4.2.0/Runtime 配下の *.cs
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.management@4.2.0/Runtime` 配下の `*.cs`
 - [com.unity.xr.core-utils@2.0.0](https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.0/manual/index.html)
   - 依存
-    - com.unity.xr.interaction.toolkit が前提としている。
+    - `com.unity.xr.interaction.toolkit` が前提としている。
   - 取込対象
-    - Unity プロジェクトルート/Library/PackageCache/com.unity.xr.core-utils@2.0.0/Runtime 配下の *.cs（サブディレクトリ含む）
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.core-utils@2.0.0/Runtime` 配下の `*.cs`（サブディレクトリ含む）
 - [com.unity.xr.openxr@1.5.3](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.5/manual/index.html)
   - 取込対象
-    - Unity プロジェクトルート/Library/PackageCache/com.unity.xr.openxr@1.5.3/Runtime 配下
-      - *.cs
-      - UnitySubsystemsManifest.json
-      - windows/x64/UnityOpenXR.dll
-      - Loaders/windows/x64/openxr_loader.dll
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.openxr@1.5.3/Runtime` 配下
+      - `*.cs`
+      - `UnitySubsystemsManifest.json`
+      - `windows/x64/UnityOpenXR.dll`
+      - `Loaders/windows/x64/openxr_loader.dll`
 - [com.unity.xr.interaction.toolkit@2.0.4](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.0/manual/index.html)
   - 取込対象
-    - Unity プロジェクトルート/Library/PackageCache/com.unity.xr.interaction.toolkit@2.0.4/Runtime 配下の *.cs（サブディレクトリ含む、AR は除く）
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.interaction.toolkit@2.0.4/Runtime` 配下の `*.cs`（サブディレクトリ含む、AR は除く）
 
 ----
 
@@ -69,11 +69,11 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
 - [com.unity.xr.interaction.toolkit@2.0.4](OpenXR-IL2CPP-Integration-com.unity.xr.interaction.toolkit.ja)
 
 ## 4.1. コンパイルシンボルの決定
-「#if」キーワードで全体を概観した上で条件付きコンパイルシンボルを決定します。
+`#if` キーワードで全体を概観した上で条件付きコンパイルシンボルを決定します。
 
 全体に共通するポイントは以下です。
 
-- UNITY_EDITOR は不要である。
+- `UNITY_EDITOR` は不要である。
 - Unity のバージョンに関するものは「Unity 2021.3.14f1」のプロジェクトであることを基準に要否を決定する。
 
 詳細はパッケージ毎に分析の上で決定する必要があります。
@@ -101,25 +101,25 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
 ----
 
 #### System.Action クラス
-+= や -= でのメソッドのイベント登録や解除処理がビルドエラーになります。
+`+=` や `-=` でのメソッドのイベント登録や解除処理がビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 基本的な対応は以下の通りです。
 
-- Il2CppSystem.Action<引数> のフィールドを用意する。
-- Awake などで Il2CppSystem.Action<引数> フィールドにイベント用のメソッドをキャストして代入する。
+- `Il2CppSystem.Action<引数>` のフィールドを用意する。
+- `Awake` などで `Il2CppSystem.Action<引数>` フィールドにイベント用のメソッドをキャストして代入する。
   - このキャストは暗黙的型変換により専用のインスタンスを生成する。
-- += や -= に Il2CppSystem.Action<引数> フィールドを指定する。
+- `+=` や `-=` に `Il2CppSystem.Action<引数>` フィールドを指定する。
 
-フィールドを媒介する理由は += と対となる -= を適切に処理するためです。
+フィールドを媒介する理由は `+=` と対となる `-=` を適切に処理するためです。
 
-また、Application.onBeforeRender については上記に加えて特別な対応として RenderPipelineManager.beginContextRendering への変更も合わせて行います。
+また、`Application.onBeforeRender` については上記に加えて特別な対応として `RenderPipelineManager.beginContextRendering` への変更も合わせて行います。
 これは正確には URP 対応であり、レンダリングパイプラインの影響に対する対応です。
 
 ----
 
 #### System.Attribute クラス
-Il2CppSystem.Attribute の派生となったクラスは属性クラスとして機能せずビルドエラーになります。
+`Il2CppSystem.Attribute` の派生となったクラスは属性クラスとして機能せずビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 IL2CPP 上ではマネージドコードに設定した属性クラスは処理されません。
@@ -159,7 +159,7 @@ IL2CPP 上メタデータとして属性クラスに相当する情報がある�
 
 基本的な対応は以下の通りです。
 
-- 使っている System.Collections.Generic.Xxx クラスを Il2CppSystem.Collections.Generic.Xxx クラスに変更する。
+- 使っている `System.Collections.Generic.Xxx` クラスを `Il2CppSystem.Collections.Generic.Xxx` クラスに変更する。
 - 関連するコードを必要に応じて修正する。
 
 必要に応じた修正の例は以下の通り。
@@ -181,11 +181,11 @@ m_MasterComponentStorage.AddRange(currentEntry.HostedComponents);
 foreach (var i in currentEntry.HostedComponents) m_MasterComponentStorage.Add(i);
 ```
 
-UnityEngine.MonoBehaviour.StartCoroutine については要求する引数の型が Il2CppSystem.Collections.IEnumerator となり通常の書き方ではビルドエラーになります。
+`UnityEngine.MonoBehaviour.StartCoroutine` については要求する引数の型が `Il2CppSystem.Collections.IEnumerator` となり通常の書き方ではビルドエラーになります。
 これについては用意された専用の方法使います。具体的な対応は以下の通りです。
 
-- using BepInEx.Unity.IL2CPP.Utils; を追加する。
-- StartCoroutine を this.StartCoroutine に変更し、MonoBehaviourExtensions.StartCoroutine を適用する。
+- `using BepInEx.Unity.IL2CPP.Utils;` を追加する。
+- `StartCoroutine` を `this.StartCoroutine` に変更し、`MonoBehaviourExtensions.StartCoroutine` を適用する。
 
 ----
 
@@ -195,25 +195,25 @@ UnityEngine.MonoBehaviour.StartCoroutine については要求する引数の型
 
 具体的な対応は以下の通りです。
 
-- IDisposable をラップする System.DisposableExtensions を実装する。
-- System.DisposableExtensions でラップして using を使えるようにする。
+- `System.IDisposable` をラップする `System.DisposableExtensions` を実装する。
+- `System.DisposableExtensions` でラップして using を使えるようにする。
 
 ----
 
 #### System.Exception クラス
-Debug.LogException が要求する型が変化するためビルドエラーになります。
+`Debug.LogException` が要求する型が変化するためビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
 具体的な対応は以下の通りです。
 
-- UnityEngine.DebugExtensions を実装する。
-- ビルドエラーの該当箇所を UnityEngine.DebugExtensions で置き換える。
+- `UnityEngine.DebugExtensions` を実装する。
+- ビルドエラーの該当箇所を `UnityEngine.DebugExtensions` で置き換える。
 
 ----
 
 #### System.Type クラス
-typeof による引数の受け渡し箇所がビルドエラーになります。
-代表例は GameObject コンストラクタです。
+`typeof` による引数の受け渡し箇所がビルドエラーになります。
+代表例は `GameObject` コンストラクタです。
 このビルドエラーを目印に対応を行います。
 
 ```C#
@@ -234,7 +234,7 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 - インターフェイスの実装関係がなくなっている。
 - メソッドの可視性が `protected` から `public` に変わっている。
 - メソッドが存在しなくなっている。
-  - IL2CPP の [Managed code stripping](https://docs.unity3d.com/2021.3/Documentation/Manual/ManagedCodeStripping.html) によりメソッド自体が削除されている。
+  - `IL2CPP` の [Managed code stripping](https://docs.unity3d.com/2021.3/Documentation/Manual/ManagedCodeStripping.html) によりメソッド自体が削除されている。
 
 これらにより様々なビルドエラーが発生します。それぞれの事情に即した対応が必要となります。
 特に厄介なのが Managed code stripping によりメソッドが削除されている場合です。
@@ -244,11 +244,11 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 インターフェイスからクラスに変わっており、多重継承でビルドエラーになります。
 このビルドエラーを目印に対応を行います。
 
-UnityEngine.ISerializationCallbackReceiver はシリアライズに関係するもので基本的に不要な前提で無効化します。
+`UnityEngine.ISerializationCallbackReceiver` はシリアライズに関係するもので基本的に不要な前提で無効化します。
 具体的な対応は以下の通りです。
 
-- 代替となる UnityEngine.ISerializationCallbackReceiverExtensions インターフェイスを実装する。
-- UnityEngine.ISerializationCallbackReceiver を UnityEngine.ISerializationCallbackReceiverExtensions で置き換える。
+- 代替となる `UnityEngine.ISerializationCallbackReceiverExtensions` インターフェイスを実装する。
+- `UnityEngine.ISerializationCallbackReceiver` を `UnityEngine.ISerializationCallbackReceiverExtensions` で置き換える。
 
 ----
 
@@ -261,6 +261,8 @@ var plane = new Plane();
 plane.Set3Points(a, b, c);
 ```
 
+----
+
 #### Pose コンストラクタ（Stripping）
 ```C#
 // 変更前（コンパイルエラー）
@@ -268,6 +270,14 @@ new Pose(position, rotation);
 // 変更後
 new Pose{ position = position, rotation = rotation };
 ```
+
+----
+
+#### Resources.Load メソッド（Stripping）
+```
+型を明示する。
+
+----
 
 ...
 
