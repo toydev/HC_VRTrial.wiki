@@ -1,14 +1,14 @@
 ## 1. 概要
-キーボード、マウス、ゲームパッド、タッチ、VRなど、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
+キーボード、マウス、ゲームパッド、タッチ、VR など、さまざまな入力デバイスからのイベントを扱うための拡張性とカスタマイズ性を持った入力システムである。
 HMD や VR コントローラーのトラッキングの前提となっているっぽい（未確認）。
 
 ----
 
 ## 2. ディレクトリ毎の分析と対応
 ### InputSystem/Plugins 配下
-プリプロセッサにより Plugins 配下のビルドを制御している。
-OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要がある（後述）。
-検討に当たって以下の実装が全体の外観に役に立つ。
+プリプロセッサにより `Plugins` 配下のビルドを制御しています。
+OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要があります（後述）。
+検討に当たって以下の実装が全体の外観に役に立ちます。
 
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
@@ -75,18 +75,16 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 
 ### InputSystem/Plugins/PlayerInput 配下
 このプラグインは入力をイベントとして扱うことをサポートするもので、
-入力を BroadcastMessage および SendMessage を使ってのメソッド呼び出しに結びつける役割を持っていると思われる。
+入力を `BroadcastMessage` および `SendMessage` を使ってのメソッド呼び出しに結びつける役割を持っていると思います。
 
-BroadcastMessage および SendMessage で送信するデータが UnityEngine.InputSystem.InputValue というマネージドコードのインスタンスであるため動かない可能性が高い。
+`BroadcastMessage` および `SendMessage` で送信するデータが `UnityEngine.InputSystem.InputValue` というマネージドコードのインスタンスであるため動かない可能性が高いですが、これは Unity Editor で入力を `MonoBehaviour` のメソッドにバインドして使うといった類の高レベルの機能と考えられ必須ではないので削除します。
 
-これは UnityEditor で入力を MonoBehaviour のメソッドにバインドして使うといった類の高レベルの機能と考えられ必須ではないので削除する。
-
-どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換える。これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものであるためこの対応で十分であると想像する。
+これを使って定義する必要のある追加のイベントがあるとしたらそれはマネージドコード上で動くものと想像できるので、どうしても必要な場合は C# のデリゲートやイベントによる低レベル実装で置き換えます。
 
 ### InputSystem/Devices/Remote 配下
-シリアライズ周りのコンパイルを通すのが難しそう。MOD には無関係な実装であるため取り込みをスキップする。
+シリアライズ周りのコンパイルを通すのが難しそうですが、MOD には無関係な実装であるため取り込みをスキップします。
 
-使っている実装が以下の通り二か所あるのでコメントアウトする。
+使っている実装が以下の通り二か所あるのでコメントアウトします。
 
 - InputSystem/InputSystem.cs
 ```C#:InputSystem/InputSystem.cs
@@ -98,9 +96,10 @@ BroadcastMessage および SendMessage で送信するデータが UnityEngine.I
 ----
 
 ## 3. コンパイルシンボルの決定
-InputSystem/Plugins 配下のディレクトリ分析にてプラグインに関連したプリプロセッサの実装があることがわかった。
+`InputSystem/Plugins` 配下のディレクトリ分析にてプラグインに関連したプリプロセッサの実装があることがわかりました。
 
-それを元に以下の通りとする。
+それを元に以下の通りとします。
+
 
 ```
 UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SYSTEM_ENABLE_XR;ENABLE_VR
@@ -109,23 +108,21 @@ UNITY_2019_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_INPUT_SY
 ----
 
 ## 4. ビルドエラーの除去
-### 4.1. 属性クラス対応
-#### 属性クラス: InputControl
-com.unity.xr.openxr に使っている箇所が多数存在する（確認済み）。
+### 4.1. System.Attribute クラス
+#### InputControl
+`com.unity.xr.openxr` に使っている箇所が多数存在します。
+以下がリフレクションを使って属性クラスを参照している箇所です。
 
-以下がリフレクションを使って属性クラスを参照している箇所である。
+- `InputBindingComposite.GetExpectedControlLayoutName`
+- `InputBindingComposite.GetPartNames`
+- `InputControlLayout.AddControlItemsFromMembers`
 
-- InputBindingComposite.GetExpectedControlLayoutName
-- InputBindingComposite.GetPartNames
-- InputControlLayout.AddControlItemsFromMembers
+OpenXR に関係しそうな `UnityEngine.InputSystem.XR.XRLayoutBuilder` から辿って使っている可能性高いです。
+従って、`System.Attribute` の派生に切り替えて、属性クラスとして機能させる方針とします。
 
-断言できるところまで詳しく調査していないが OpenXR に関係しそうな UnityEngine.InputSystem.XR.XRLayoutBuilder から辿って使っている可能性高い。
-
-System.Attribute の派生で切り替えて、属性クラスとして機能させる方針とする。
-
-#### 属性クラス: RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
-関連するコードは以下の通り。
-- InputSystem/InputSystem.cs
+#### RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)
+関連するコードは以下の通りです。
+- `InputSystem/InputSystem.cs`
 ```C#:InputSystem/InputSystem.cs
         static InputSystem()
         {
@@ -154,15 +151,13 @@ System.Attribute の派生で切り替えて、属性クラスとして機能さ
             #endif
         }
 ```
-コメントによると IL2CPP 環境（ここでいう IL2CPP 環境とは本来の意味での IL2CPP 環境であり MOD の IL2CPP 環境とは異なる点に注意）において静的コンストラクタの動きに対する対応として RuntimeInitializeOnLoadMethod を使っている。
+コメントによると IL2CPP 環境（ここでいう IL2CPP 環境とは本来の意味での IL2CPP 環境であり MOD の IL2CPP 環境とは異なる点に注意）において静的コンストラクタの動きに対する対応として `RuntimeInitializeOnLoadMethod` を使っています。
 
-MOD として上記コードを取り込んだ場合、マネージドコードとして動くので静的コンストラクタも普通に動く。
+MOD として上記コードを取り込んだ場合、マネージドコードとして動くので静的コンストラクタも普通に動くので `[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)]` はコメントアウトして構わないと判断します。
 
-従って、[RuntimeInitializeOnLoadMethod(loadType: RuntimeInitializeLoadType.SubsystemRegistration)] はコメントアウトして構わないと判断する。
-
-#### 属性クラス: RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
-関連するコードは以下の通り。
-- InputSystem/InputSystem.cs
+#### RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)
+関連するコードは以下の通りです。
+- `InputSystem/InputSystem.cs`
 ```C#:InputSystem/InputSystem.cs
         // [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RunInitialUpdate()
@@ -176,28 +171,28 @@ MOD として上記コードを取り込んだ場合、マネージドコード�
             //       but we will force the runtime to push its devices.
             Update(InputUpdateType.None);
 ```
-これは無視できない。SceneManager.sceneLoaded で置き換える。
+これは無視できないので `SceneManager.sceneLoaded` で置き換えます。
 
-RuntimeInitializeLoadType.BeforeSceneLoad と SceneManager.sceneLoaded の実行タイミングは厳密には異なるが、
-com.unity.inputsystem を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できる。
+`RuntimeInitializeLoadType.BeforeSceneLoad` と `SceneManager.sceneLoaded` の実行タイミングは厳密には異なるが、
+`com.unity.inputsystem` を使ったプログラムはマネージドコード側にしか存在しないため自分自身の作りで問題を排除できると判断します。
 
 ----
 
 ### 4.2. イベント関連
 #### NativeInputSystem.onUpdate
-本対応の一番の問題個所になっている。**Il2CppInterop の機能変更が必要かもしれない。**
+**Il2CppInterop の機能変更が必要になる本対応の一番の問題個所です**。
 
-- NativeInputSystem.onUpdate は UnityEngineInternal.Input.NativeUpdateCallback である。
-- UnityEngineInternal.Input.NativeUpdateCallback の元々の定義は以下の通りである。
+- `NativeInputSystem.onUpdate` は `UnityEngineInternal.Input.NativeUpdateCallback` である。
+- `UnityEngineInternal.Input.NativeUpdateCallback` の元々の定義は以下の通りである。
 
 ```
 internal unsafe delegate void NativeUpdateCallback(NativeInputUpdateType updateType, NativeInputEventBuffer* buffer);
 ```
 
-- Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, NativeInputEventBuffer*>( ... )) で delegate インスタンスを取得したいが、ポインター（NativeInputEventBuffer* のこと）はジェネリクスで扱えないという制限が C# にあるため書けない。 
-- 対応策として IntPtr で置き換えたいが、Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate の内部に IL2CPP が持っている型定義との厳密な一致チェックがあり、置き換えができない。
+- `Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<NativeUpdateCallback>(new Action<NativeInputUpdateType, NativeInputEventBuffer*>( ... ))` で `delegate` インスタンスを取得したいが、ポインター（`NativeInputEventBuffer*` のこと）はジェネリクスで扱えないという制限が C# にあるため書けない。 
+- 対応策として `IntPtr` で置き換えたいが、`Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate` の内部に IL2CPP が持っている型定義との厳密な一致チェックがあり、置き換えができない。
 
-現時点ではいったん Il2CppInterop に以下の変更を加えた独自改変バージョンを使った環境で試そうとしている。
+現時点ではいったん Il2CppInterop に以下の変更を加えた独自改変バージョンを使った環境で試しています。
 
 ```
 public static class DelegateSupport
@@ -230,7 +225,7 @@ public static class DelegateSupport
 }
 ```
 
-上記を前提に以下の通り実装する。
+上記を前提に以下の通り実装します。
 
 ```
 namespace UnityEngine.InputSystem.LowLevel
@@ -269,33 +264,15 @@ namespace UnityEngine.InputSystem.LowLevel
 ----
 
 
-### 4.3. コレクション対応
-#### UnityEngine.Pool.ListPool<T> 関連
+#### UnityEngine.Pool.ListPool<T> クラス（Stripping）
 IL2CPP の stripping によって UnityEngine.Pool.ListPool<T> がなくなっているためビルドエラーが出る。
 
 UnityEngine.Pool.ListPool<T> はリストの繰り返し利用を効率化するためのプール実装であるが、とりあえず単純に new List<T> で起き変える。性能に問題が出た場合に独自のプール実装で置き換えることを考える。
 
-### 4.4. 個別対応
-#### Debug.LogException 関連
-Debug.LogException の引数が System.Exception から Il2CppSystem.Exception に変わっているので、それによってコンパイルエラーが発生する。
+#### UnityEngine.JsonUtility クラス
+JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えないので Json.NET で置き換えます。
 
-以下の実装を追加して置き換える。
-
-```
-namespace UnityEngine;
-
-public class DebugEx
-{
-    public static void LogException(System.Exception e)
-    {
-        Debug.LogError(e.Message);
-        Debug.LogError(e.StackTrace);
-    }
-}
-```
-
-#### JsonUtility 関連
-JsonUtility(UnityEngine.JSONSerializeModule.dll) を使って JSON の読み書きを行っている箇所がいくつか存在するが、マネージドコードのインスタンスを渡して動くとは思えない。Json.NET で置き換える。実装すべきメソッドは以下の通り。
+実装すべきメソッドは以下の通りです。
 
 ```
 namespace UnityEngine.InputSystem
@@ -309,40 +286,12 @@ namespace UnityEngine.InputSystem
 }
 ```
 
-#### UnityEngine.InputSystem.LowLevel.InputEvent 関連
-以下のフィールドを参照する箇所で多数のコンパイルエラーが出ている。
+#### UnityEngine.InputSystem.LowLevel.InputEvent クラス
+以下のフィールドを参照する箇所で多数のコンパイルエラーが出ています。
 ```
         [FieldOffset(0)]
         private NativeInputEvent m_Event;
 ```
-Il2CppInterop によって UnityEngineInternal.Input.NativeInputEvent の詳細なフィールドの定義がなくなったのが原因のようである。
+Il2CppInterop によって UnityEngineInternal.Input.NativeInputEvent の詳細なフィールドの定義がなくなったのが原因です。
 
-InputEvent 自体も struct であり、また、m_Event の利用は InputEvent 内で閉じてそう。
-
-元々の NativeInputEvent の定義を再実装して置き換えてみる。
-
-----
-
-## 5. 実行時エラー対応
-### 5.1. ClassInjector の適用
-MonoBehaviour / ScriptableObject のクラスに以下の静的コンストラクタを追加する。
-```
-static Xxx()
-{
-    Il2CppInterop.Runtime.Injection.ClassInjector.RegisterTypeInIl2Cpp<Xxx>();
-}
-```
-対象は以下の通り。
-- UnityEngine.InputSystem.InputActionAsset
-- UnityEngine.InputSystem.InputActionReference
-- UnityEngine.InputSystem.InputSettings
-- UnityEngine.InputSystem.InputSystemObject
-- UnityEngine.InputSystem.EnhancedTouch.TouchSimulation
-- UnityEngine.InputSystem.OnScreen.OnScreenControl
-- UnityEngine.InputSystem.UI.VirtualMouseInput
-- UnityEngine.InputSystem.XR.TrackedPoseDriver
-
-### 5.2. HideFromIl2Cpp 属性クラスの適用
-ClassInjector を適用したクラスの IL2CPP 相互運用不可メソッド／プロパティに [Il2CppInterop.Runtime.Attributes.HideFromIl2Cpp] 属性クラスを適用する。
-
-この作業をしないと ClassInjector 実行時にエラーが出るので、その実行時エラーをつぶす作業である。具体的にはメソッドの戻り値や引数の型／プロパティの型に純マネージドコードの型が含まれているもの全てに適用する。
+元々の NativeInputEvent の定義を再実装して置き換えます。
