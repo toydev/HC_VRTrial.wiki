@@ -213,6 +213,17 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 
 ----
 
+### 4.2.8. Il2CppSystem.Exception 対応
+Il2CppInterop によってメソッドの仮引数の System.Exception が Il2CppSystem.Exception に変わっており Debug.LogException がビルドエラーになります。
+このビルドエラーを目印に対応を行います。
+
+具体的な対応は以下の通りです。
+
+- UnityEngine.DebugExtensions を実装する。
+- ビルドエラーの該当箇所を UnityEngine.DebugExtensions で置き換える。
+
+----
+
 ...
 
 
