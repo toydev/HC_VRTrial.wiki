@@ -10,7 +10,7 @@ HMD や VR コントローラーのトラッキングの前提となっている
 OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを検討する必要があります（後述）。
 検討に当たって以下の実装が全体の外観に役に立ちます。
 
-- InputSystem/InputSystem.cs
+- `InputSystem/InputSystem.cs`
 ```C#:InputSystem/InputSystem.cs
 #if !UNITY_DISABLE_DEFAULT_INPUT_PLUGIN_INITIALIZATION
         private static void PerformDefaultPluginInitialization()
@@ -86,7 +86,7 @@ OpenXR 対応に必要な最小限の条件付きコンパイルシンボルを�
 
 使っている実装が以下の通り二か所あるのでコメントアウトします。
 
-- InputSystem/InputSystem.cs
+- `InputSystem/InputSystem.cs`
 ```C#:InputSystem/InputSystem.cs
         public static InputRemoting remoting => s_Remote;
         // ...
