@@ -254,18 +254,18 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 
 #### Plane コンストラクタ（Stripping）
 ```C#
-変更前：
-var plane = new Plane(a, b, c);
-変更後：
+// 変更前（ビルドエラー）
+var plane = new Plane(s_Corners[0], s_Corners[1], s_Corners[2]);
+// 変更後
 var plane = new Plane();
-plane.Set3Points(a, b, c);
+plane.Set3Points(s_Corners[0], s_Corners[1], s_Corners[2]);
 ```
 
 ----
 
 #### Pose コンストラクタ（Stripping）
 ```C#
-// 変更前（コンパイルエラー）
+// 変更前（ビルドエラー）
 new Pose(position, rotation);
 // 変更後
 new Pose{ position = position, rotation = rotation };
@@ -274,8 +274,12 @@ new Pose{ position = position, rotation = rotation };
 ----
 
 #### Resources.Load メソッド（Stripping）
+```C#
+// 変更前（ビルドエラー）
+BaseInstance = Resources.Load(path) as T;
+// 変更後
+BaseInstance = Resources.Load<T>(path);
 ```
-型を明示する。
 
 ----
 
