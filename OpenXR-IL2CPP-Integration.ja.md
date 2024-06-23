@@ -55,7 +55,7 @@ BepInEx on IL2CPP に OpenXR を組み込んでゲームの VR 化を行う試�
       - `Loaders/windows/x64/openxr_loader.dll`
 - [com.unity.xr.interaction.toolkit@2.0.4](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.0/manual/index.html)
   - 取込対象
-    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.interaction.toolkit@2.0.4/Runtime` 配下の `*.cs`（サブディレクトリ含む、AR は除く）
+    - `Unity プロジェクトルート/Library/PackageCache/com.unity.xr.interaction.toolkit@2.0.4/Runtime` 配下の `*.cs`（サブディレクトリ含む、`AR` は除く）
 
 ----
 
