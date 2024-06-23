@@ -233,8 +233,12 @@ var interactionManagerGO = new GameObject("XR Interaction Manager", Il2CppIntero
 - インターフェイスや構造体がクラスに変わっている。
 - インターフェイスの実装関係がなくなっている。
 - メソッドの可視性が `protected` から `public` に変わっている。
+- メソッドが存在しなくなっている。
+  - IL2CPP の [Managed code stripping](https://docs.unity3d.com/2021.3/Documentation/Manual/ManagedCodeStripping.html) によりメソッド自体が削除されている。
 
 これらにより様々なビルドエラーが発生します。それぞれの事情に即した対応が必要となります。
+特に厄介なのが Managed code stripping によりメソッドが削除されている場合です。
+代替方法を考える必要があります。
 
 #### UnityEngine.ISerializationCallbackReceiver インターフェイス
 インターフェイスからクラスに変わっており、多重継承でビルドエラーになります。
